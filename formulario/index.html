@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0E11">
-<title>Diagnóstico Gratuito</title>
+<meta name="theme-color" content="#0A0A0A">
+<title>Diagnóstico TEAM COLLAZO</title>
 <meta name="description" content="Responda o diagnóstico e descubra o acompanhamento ideal para o seu objetivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,14 +12,14 @@
 <style>
   /* ============ CORES DA MARCA (troque aqui) ============ */
   :root{
-    --cor-destaque:#FF5A1F;    /* cor da marca: progresso, seleção, botões */
-    --cor-fundo:#0E0E11;       /* fundo da página */
-    --cor-topo:#141418;        /* cabeçalho */
-    --cor-card:#18181D;        /* card */
-    --cor-campo:#202027;       /* campos e opções */
-    --cor-borda:#2C2C35;
+    --cor-destaque:#E10600;    /* cor da marca: progresso, seleção, botões */
+    --cor-fundo:#0A0A0A;       /* fundo da página */
+    --cor-topo:#000000;        /* cabeçalho */
+    --cor-card:#141414;        /* card */
+    --cor-campo:#1C1C1C;       /* campos e opções */
+    --cor-borda:#2E2E2E;
     --cor-texto:#F4F3F0;
-    --cor-suave:#9C9BA5;
+    --cor-suave:#A3A3A3;
     --cor-whats:#25D366;
     --raio:14px;
   }
@@ -27,13 +27,13 @@
   html,body{min-height:100%}
   body{background:var(--cor-fundo);color:var(--cor-texto);font-family:'Montserrat',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
     background-image:radial-gradient(ellipse 80% 50% at 50% -10%,color-mix(in srgb,var(--cor-destaque) 14%,transparent),transparent 70%);background-repeat:no-repeat}
-  header{background:var(--cor-topo);height:72px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--cor-destaque)}
+  header{background:var(--cor-topo);height:84px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--cor-destaque)}
   header .logo{font-family:'Bebas Neue',sans-serif;color:#fff;font-size:30px;letter-spacing:2px;line-height:1}
   header .logo span{color:var(--cor-destaque)}
-  header img{max-height:44px}
+  header img{height:52px;width:auto;display:block}
   main{padding:28px 16px 24px;display:flex;justify-content:center}
   .card{width:100%;max-width:540px;background:var(--cor-card);border:1px solid var(--cor-borda);border-radius:20px;padding:32px 28px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-  .topo{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cor-destaque)}
+  .topo{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#FF4D45}
   .topo .cont{color:var(--cor-suave);letter-spacing:1px}
   .barra{height:4px;background:var(--cor-borda);border-radius:4px;margin:10px 0;overflow:hidden}
   .barra i{display:block;height:100%;background:var(--cor-destaque);border-radius:4px;transition:width .45s ease;box-shadow:0 0 12px var(--cor-destaque)}
@@ -41,10 +41,10 @@
   .tracos b{width:22px;height:3px;border-radius:2px;background:var(--cor-borda);transition:all .3s}
   .tracos b.feito{background:color-mix(in srgb,var(--cor-destaque) 45%,var(--cor-card))}
   .tracos b.atual{background:var(--cor-destaque);width:30px}
-  .num{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--cor-destaque);margin-bottom:6px}
+  .num{font-size:11px;font-weight:700;letter-spacing:2px;color:#FF4D45;margin-bottom:6px}
   h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;line-height:1.05;letter-spacing:.5px;text-transform:uppercase}
   .sub{color:var(--cor-suave);margin-top:8px;font-size:14px}
-  .sub em{color:var(--cor-destaque);font-style:italic;font-weight:500}
+  .sub em{color:#FF4D45;font-style:italic;font-weight:500}
   .campo{margin-top:22px}
   input,textarea{width:100%;font:inherit;font-size:16px;color:var(--cor-texto);background:var(--cor-campo);border:1.5px solid var(--cor-borda);border-radius:var(--raio);padding:14px 16px;outline:none;transition:border-color .2s,background .2s}
   input::placeholder,textarea::placeholder{color:#6E6D78}
@@ -68,13 +68,13 @@
   .dica b{color:var(--cor-texto)}
   .voltar{display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-size:13px;color:var(--cor-suave);cursor:pointer}
   .voltar:hover{color:var(--cor-texto)}
-  .selo{display:inline-block;background:color-mix(in srgb,var(--cor-destaque) 16%,var(--cor-card));color:var(--cor-destaque);border:1px solid color-mix(in srgb,var(--cor-destaque) 40%,transparent);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  .selo{display:inline-block;background:color-mix(in srgb,var(--cor-destaque) 16%,var(--cor-card));color:#FF4D45;border:1px solid color-mix(in srgb,var(--cor-destaque) 40%,transparent);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
   .res-pre{font-weight:500;font-size:14px}
-  .res-titulo{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1.05;color:var(--cor-destaque);text-transform:uppercase}
+  .res-titulo{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1.05;color:#FF2B20;text-transform:uppercase}
   .res-texto{color:var(--cor-suave);margin-top:10px}
   .lista{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
   .lista li{list-style:none;display:flex;gap:10px}
-  .lista li::before{content:"✓";color:var(--cor-destaque);font-weight:700}
+  .lista li::before{content:"";flex:none;width:6px;height:11px;margin:3px 4px 0 3px;border:solid var(--cor-destaque);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
   .pe{font-size:12.5px;color:var(--cor-suave);text-align:center;margin-top:12px}
   .centro{text-align:center}
   .check{width:64px;height:64px;border-radius:50%;margin:4px auto 18px;display:grid;place-items:center;background:color-mix(in srgb,var(--cor-destaque) 16%,var(--cor-card));border:1.5px solid var(--cor-destaque);color:var(--cor-destaque);font-size:30px;font-weight:700}
@@ -111,10 +111,10 @@
    CONFIGURAÇÕES — troque pelos seus dados
    ===================================================================== */
 const CONFIG = {
-  marca: "SUA MARCA",                 // nome da consultoria
-  treinador: "Seu Nome",              // seu nome
+  marca: "TEAM COLLAZO",              // nome da consultoria
+  treinador: "a TEAM COLLAZO",         // como a pessoa vai "falar com..." (ex: "o Victor" ou "a TEAM COLLAZO")
   whatsapp: "5500000000000",          // DDI + DDD + número, só dígitos (ex: 5511912345678)
-  logoUrl: "",                        // link de uma imagem do logo ("" = nome em texto)
+  logoUrl: "logo.svg",                // arquivo do logo ("" = nome em texto)
   ano: new Date().getFullYear(),
   planos: {
     premium:   { nome: "Consultoria Premium",
@@ -135,7 +135,7 @@ const CONFIG = {
    "pts" = pontos que cada opção soma no cálculo do perfil
    ===================================================================== */
 const ETAPAS = [
-  { id:"nome", secao:"Seu perfil", tipo:"text", obrig:true, titulo:"Qual é o seu nome e sobrenome?", sub:"Vamos começar nos conhecendo. ✨", ph:"Nome e sobrenome" },
+  { id:"nome", secao:"Seu perfil", tipo:"text", obrig:true, titulo:"Qual é o seu nome e sobrenome?", sub:"Vamos começar nos conhecendo.", ph:"Nome e sobrenome" },
   { id:"whatsapp", secao:"Seu perfil", tipo:"tel", obrig:true, titulo:"Qual é o seu WhatsApp?", sub:"É por lá que vamos falar com você.", ph:"(11) 91234-5678" },
   { id:"idade", secao:"Seu perfil", tipo:"number", obrig:true, titulo:"Qual é a sua idade?", sub:"Isso nos ajuda a entender melhor a sua fase.", ph:"Ex: 27" },
   { id:"instagram", secao:"Seu perfil", tipo:"text", obrig:false, titulo:"Qual é o seu Instagram?", sub:"Seu @ para que possamos te conhecer melhor. (Opcional)", ph:"@seuinstagram" },
@@ -156,7 +156,7 @@ const ETAPAS = [
     nota:"<strong>IMPORTANTE:</strong> muita gente subestima essa resposta por insegurança e acaba entrando em formatos que não entregam o que realmente precisa. Seja honesto(a) com você." },
   { id:"investimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Qual faixa de investimento mensal você estaria disposto(a) a assumir na consultoria?", sub:"Para um acompanhamento sério e contínuo.",
     opcoes:["Até R$150 por mês","Entre R$150 e R$250 por mês","Entre R$250 e R$400 por mês","Acima de R$400 por mês"], pts:[0,1,2,3] },
-  { id:"por_que_escolheu", secao:"Quase lá", tipo:"textarea", obrig:true, titulo:"O que te fez pensar em {treinador} e na {marca} para esse momento?", sub:"Por qual motivo nos escolheu? <em>Se veio por indicação</em>, conte quem indicou.", ph:"Conte com suas palavras..." }
+  { id:"por_que_escolheu", secao:"Quase lá", tipo:"textarea", obrig:true, titulo:"O que te fez escolher a {marca} para esse momento?", sub:"Por qual motivo nos escolheu? <em>Se veio por indicação</em>, conte quem indicou.", ph:"Conte com suas palavras..." }
 ];
 
 /* Regras do perfil final (pontuação = soma dos "pts" das respostas)
@@ -176,7 +176,7 @@ const LETRAS = "ABCDEFGH";
 document.getElementById("topo").innerHTML = CONFIG.logoUrl
   ? `<img src="${esc(CONFIG.logoUrl)}" alt="${esc(CONFIG.marca)}">`
   : `<div class="logo">${esc(CONFIG.marca)}<span>.</span></div>`;
-document.getElementById("rodape").textContent = `© ${CONFIG.ano} ${CONFIG.marca} · ${CONFIG.treinador}`;
+document.getElementById("rodape").textContent = `© ${CONFIG.ano} ${CONFIG.marca}`;
 
 const params = new URLSearchParams(location.search);
 respostas.origem = [params.get("utm_source"), params.get("utm_medium"), params.get("utm_content")].filter(Boolean).join(" / ") || "direto";
@@ -309,7 +309,7 @@ function resultado(){
 
   if(!p){
     card.innerHTML = `<div class="entra centro">
-      <div class="check">✓</div>
+      <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h1>${esc(CONFIG.recebido.titulo)}</h1>
       <p class="res-texto">${esc(CONFIG.recebido.texto)}</p>
     </div>`;
@@ -318,7 +318,7 @@ function resultado(){
   }
 
   // 2) monta a mensagem do WhatsApp com o resumo das respostas
-  let msg = `Olá, ${CONFIG.treinador}! Acabei de fazer o diagnóstico. Meu perfil indicou: *${p.nome}*.\n\n`;
+  let msg = `Olá! Acabei de fazer o diagnóstico. Meu perfil indicou: *${p.nome}*.\n\n`;
   ETAPAS.forEach(e => { if(respostas[e.id]) msg += `*${txt(e.titulo)}*\n${respostas[e.id]}\n\n`; });
   const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.trim())}`;
   const primeiro = (respostas.nome || "").split(" ")[0];
@@ -333,7 +333,7 @@ function resultado(){
       <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
       Quero saber mais sobre meu plano
     </a>
-    <p class="pe">Toque no botão para enviar seu resultado e falar com ${esc(CONFIG.treinador)} 💪</p>
+    <p class="pe">Toque no botão para enviar seu resultado e falar com ${esc(CONFIG.treinador)}.</p>
   </div>`;
   window.scrollTo({top:0, behavior:"smooth"});
 }
