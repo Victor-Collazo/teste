@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E11">
 <title>Diagnóstico Gratuito</title>
 <meta name="description" content="Responda o diagnóstico e descubra o acompanhamento ideal para o seu objetivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,33 +12,34 @@
 <style>
   /* ============ CORES DA MARCA (troque aqui) ============ */
   :root{
-    --cor-principal:#1B1B1F;   /* cabeçalho e botões */
-    --cor-destaque:#FF5A1F;    /* barra de progresso, itálicos, seleção */
-    --cor-fundo:#F2EFEA;       /* fundo da página */
-    --cor-card:#FFFFFF;
-    --cor-texto:#17171A;
-    --cor-suave:#6B6A70;
-    --cor-borda:#DDD8D0;
-    --cor-campo:#F6F4F0;
+    --cor-destaque:#FF5A1F;    /* cor da marca: progresso, seleção, botões */
+    --cor-fundo:#0E0E11;       /* fundo da página */
+    --cor-topo:#141418;        /* cabeçalho */
+    --cor-card:#18181D;        /* card */
+    --cor-campo:#202027;       /* campos e opções */
+    --cor-borda:#2C2C35;
+    --cor-texto:#F4F3F0;
+    --cor-suave:#9C9BA5;
     --cor-whats:#25D366;
     --raio:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
-  body{background:var(--cor-fundo);color:var(--cor-texto);font-family:'Montserrat',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  header{background:var(--cor-principal);height:76px;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--cor-destaque)}
+  body{background:var(--cor-fundo);color:var(--cor-texto);font-family:'Montserrat',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(ellipse 80% 50% at 50% -10%,color-mix(in srgb,var(--cor-destaque) 14%,transparent),transparent 70%);background-repeat:no-repeat}
+  header{background:var(--cor-topo);height:72px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--cor-destaque)}
   header .logo{font-family:'Bebas Neue',sans-serif;color:#fff;font-size:30px;letter-spacing:2px;line-height:1}
   header .logo span{color:var(--cor-destaque)}
   header img{max-height:44px}
   main{padding:28px 16px 24px;display:flex;justify-content:center}
-  .card{width:100%;max-width:540px;background:var(--cor-card);border:1px solid var(--cor-borda);border-radius:20px;padding:32px 28px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+  .card{width:100%;max-width:540px;background:var(--cor-card);border:1px solid var(--cor-borda);border-radius:20px;padding:32px 28px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
   .topo{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cor-destaque)}
   .topo .cont{color:var(--cor-suave);letter-spacing:1px}
-  .barra{height:4px;background:var(--cor-borda);border-radius:4px;margin:10px 0 10px;overflow:hidden}
-  .barra i{display:block;height:100%;background:var(--cor-destaque);border-radius:4px;transition:width .45s ease}
+  .barra{height:4px;background:var(--cor-borda);border-radius:4px;margin:10px 0;overflow:hidden}
+  .barra i{display:block;height:100%;background:var(--cor-destaque);border-radius:4px;transition:width .45s ease;box-shadow:0 0 12px var(--cor-destaque)}
   .tracos{display:flex;justify-content:center;gap:5px;margin-bottom:26px}
   .tracos b{width:22px;height:3px;border-radius:2px;background:var(--cor-borda);transition:all .3s}
-  .tracos b.feito{background:color-mix(in srgb,var(--cor-destaque) 45%,white)}
+  .tracos b.feito{background:color-mix(in srgb,var(--cor-destaque) 45%,var(--cor-card))}
   .tracos b.atual{background:var(--cor-destaque);width:30px}
   .num{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--cor-destaque);margin-bottom:6px}
   h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;line-height:1.05;letter-spacing:.5px;text-transform:uppercase}
@@ -45,41 +47,47 @@
   .sub em{color:var(--cor-destaque);font-style:italic;font-weight:500}
   .campo{margin-top:22px}
   input,textarea{width:100%;font:inherit;font-size:16px;color:var(--cor-texto);background:var(--cor-campo);border:1.5px solid var(--cor-borda);border-radius:var(--raio);padding:14px 16px;outline:none;transition:border-color .2s,background .2s}
+  input::placeholder,textarea::placeholder{color:#6E6D78}
   textarea{min-height:110px;resize:vertical}
-  input:focus,textarea:focus{border-color:var(--cor-destaque);background:#fff}
+  input:focus,textarea:focus{border-color:var(--cor-destaque)}
+  input[type=number]::-webkit-inner-spin-button{display:none}
   .opcoes{display:flex;flex-direction:column;gap:10px}
   .op{display:flex;align-items:center;gap:14px;text-align:left;width:100%;font:inherit;font-size:14.5px;font-weight:500;color:var(--cor-texto);background:var(--cor-campo);border:1.5px solid var(--cor-borda);border-radius:var(--raio);padding:14px 16px;cursor:pointer;transition:all .18s}
-  .op:hover{border-color:color-mix(in srgb,var(--cor-destaque) 50%,var(--cor-borda))}
-  .op .bola{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--cor-borda);display:grid;place-items:center;transition:all .18s}
-  .op.sel{border-color:var(--cor-destaque);background:color-mix(in srgb,var(--cor-destaque) 7%,white);font-weight:700}
-  .op.sel .bola{border-color:var(--cor-destaque)}
-  .op.sel .bola::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--cor-destaque)}
-  .nota{margin-top:14px;border-left:3px solid var(--cor-destaque);background:color-mix(in srgb,var(--cor-destaque) 6%,white);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--cor-suave)}
+  .op:hover{border-color:color-mix(in srgb,var(--cor-destaque) 55%,var(--cor-borda))}
+  .op .letra{flex:none;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--cor-borda);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--cor-suave);transition:all .18s}
+  .op.sel{border-color:var(--cor-destaque);background:color-mix(in srgb,var(--cor-destaque) 12%,var(--cor-campo));font-weight:700}
+  .op.sel .letra{background:var(--cor-destaque);border-color:var(--cor-destaque);color:#fff}
+  .nota{margin-top:14px;border-left:3px solid var(--cor-destaque);background:color-mix(in srgb,var(--cor-destaque) 9%,var(--cor-card));border-radius:8px;padding:12px 14px;font-size:13px;color:var(--cor-suave)}
   .nota strong{color:var(--cor-destaque)}
-  .erro{color:#C62828;font-size:13px;margin-top:8px;min-height:0}
-  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;font:inherit;font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--cor-principal);border:0;border-radius:999px;padding:17px 20px;cursor:pointer;transition:transform .15s,opacity .2s;text-decoration:none}
-  .btn:hover{transform:translateY(-1px)}
+  .erro{color:#FF7A7A;font-size:13px;margin-top:8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;font:inherit;font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--cor-destaque);border:0;border-radius:999px;padding:17px 20px;cursor:pointer;transition:transform .15s,filter .2s;text-decoration:none;box-shadow:0 8px 24px color-mix(in srgb,var(--cor-destaque) 35%,transparent)}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
   .btn:active{transform:translateY(1px)}
-  .btn.whats{background:var(--cor-whats)}
-  .voltar{display:block;margin:14px auto 0;background:none;border:0;font:inherit;font-size:13px;color:var(--cor-suave);cursor:pointer}
+  .btn.whats{background:var(--cor-whats);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+  .dica{text-align:center;font-size:12px;color:var(--cor-suave);margin-top:10px}
+  .dica b{color:var(--cor-texto)}
+  .voltar{display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-size:13px;color:var(--cor-suave);cursor:pointer}
   .voltar:hover{color:var(--cor-texto)}
-  .selo{display:inline-block;background:var(--cor-principal);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  .selo{display:inline-block;background:color-mix(in srgb,var(--cor-destaque) 16%,var(--cor-card));color:var(--cor-destaque);border:1px solid color-mix(in srgb,var(--cor-destaque) 40%,transparent);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
   .res-pre{font-weight:500;font-size:14px}
-  .res-titulo{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1.05;color:var(--cor-destaque);text-transform:uppercase}
+  .res-titulo{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1.05;color:var(--cor-destaque);text-transform:uppercase}
   .res-texto{color:var(--cor-suave);margin-top:10px}
   .lista{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
   .lista li{list-style:none;display:flex;gap:10px}
   .lista li::before{content:"✓";color:var(--cor-destaque);font-weight:700}
   .pe{font-size:12.5px;color:var(--cor-suave);text-align:center;margin-top:12px}
-  footer{text-align:center;font-size:11px;color:var(--cor-suave);opacity:.8;padding:0 16px 30px}
+  .centro{text-align:center}
+  .check{width:64px;height:64px;border-radius:50%;margin:4px auto 18px;display:grid;place-items:center;background:color-mix(in srgb,var(--cor-destaque) 16%,var(--cor-card));border:1.5px solid var(--cor-destaque);color:var(--cor-destaque);font-size:30px;font-weight:700}
+  footer{text-align:center;font-size:11px;color:var(--cor-suave);opacity:.7;padding:0 16px 30px}
   .entra{animation:entra .35s ease both}
   @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @media (max-width:480px){
     main{padding-top:18px}
     .card{padding:26px 20px;border-radius:18px}
     h1{font-size:29px}
-    .tracos b{width:14px}.tracos b.atual{width:20px}
-    .res-titulo{font-size:34px}
+    .tracos{gap:4px}.tracos b{width:14px}.tracos b.atual{width:20px}
+    .res-titulo{font-size:36px}
+    .dica{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -93,10 +101,9 @@
 <!-- Formulário oculto: permite que o Netlify Forms salve as respostas (painel do Netlify > Forms) -->
 <form name="diagnostico" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="nome"><input name="whatsapp"><input name="idade"><input name="instagram">
-  <input name="experiencia"><input name="objetivo"><input name="situacao"><textarea name="seis_meses"></textarea>
-  <textarea name="por_que_agora"></textarea><textarea name="ja_investiu"></textarea><input name="comprometimento">
-  <input name="investimento"><input name="indicacao"><textarea name="por_que_escolheu"></textarea>
-  <input name="perfil"><input name="origem">
+  <input name="profissao"><input name="experiencia"><input name="academia"><input name="objetivo"><input name="situacao">
+  <textarea name="seis_meses"></textarea><input name="gasto_atual"><input name="comprometimento"><input name="investimento">
+  <textarea name="por_que_escolheu"></textarea><input name="perfil"><input name="pontuacao"><input name="origem">
 </form>
 
 <script>
@@ -107,46 +114,56 @@ const CONFIG = {
   marca: "SUA MARCA",                 // nome da consultoria
   treinador: "Seu Nome",              // seu nome
   whatsapp: "5500000000000",          // DDI + DDD + número, só dígitos (ex: 5511912345678)
-  logoUrl: "",                        // link de uma imagem do logo (deixe "" para usar o nome em texto)
+  logoUrl: "",                        // link de uma imagem do logo ("" = nome em texto)
   ano: new Date().getFullYear(),
   planos: {
     premium:   { nome: "Consultoria Premium",
                  texto: "Você está pronto(a) para mudar de verdade e entende o valor de um acompanhamento sério. Seu perfil é o ideal para o acompanhamento completo, com ajustes frequentes e suporte próximo.",
-                 itens: ["Treino 100% individualizado", "Ajustes conforme sua evolução", "Suporte direto pelo WhatsApp"] },
+                 itens: ["Treino 100% individualizado para sua estrutura", "Ajustes conforme sua evolução", "Suporte direto comigo pelo WhatsApp"] },
     essencial: { nome: "Consultoria Essencial",
-                 texto: "Você quer evoluir e está disposto(a) a começar. O acompanhamento Essencial te dá a direção certa para sair do lugar com constância — e pode evoluir com você.",
-                 itens: ["Treino montado para sua rotina", "Direção clara do que fazer", "Acompanhamento da sua evolução"] },
-    inicio:    { nome: "Primeiro Passo",
-                 texto: "Talvez agora não seja o momento de uma mudança grande — e tudo bem. Vamos conversar para entender o que é possível para a sua realidade hoje.",
-                 itens: ["Conversa sem compromisso", "Orientação sobre por onde começar"] }
+                 texto: "Você quer evoluir e está disposto(a) a começar. O acompanhamento Essencial te dá a direção certa para sair do lugar com constância — e pode evoluir junto com você.",
+                 itens: ["Treino montado para a sua rotina", "Direção clara do que fazer", "Acompanhamento da sua evolução"] }
+  },
+  recebido: {
+    titulo: "Formulário recebido!",
+    texto: "Obrigado por preencher com atenção. Suas respostas serão avaliadas com cuidado e, caso você seja selecionado(a), entraremos em contato pelo WhatsApp informado."
   }
 };
 
 /* =====================================================================
    PERGUNTAS — edite textos, opções ou a ordem à vontade
+   "pts" = pontos que cada opção soma no cálculo do perfil
    ===================================================================== */
 const ETAPAS = [
   { id:"nome", secao:"Seu perfil", tipo:"text", obrig:true, titulo:"Qual é o seu nome e sobrenome?", sub:"Vamos começar nos conhecendo. ✨", ph:"Nome e sobrenome" },
-  { id:"whatsapp", secao:"Seu perfil", tipo:"tel", obrig:true, titulo:"Qual é o seu WhatsApp?", sub:"É por lá que vamos te enviar o seu resultado.", ph:"(11) 91234-5678" },
+  { id:"whatsapp", secao:"Seu perfil", tipo:"tel", obrig:true, titulo:"Qual é o seu WhatsApp?", sub:"É por lá que vamos falar com você.", ph:"(11) 91234-5678" },
   { id:"idade", secao:"Seu perfil", tipo:"number", obrig:true, titulo:"Qual é a sua idade?", sub:"Isso nos ajuda a entender melhor a sua fase.", ph:"Ex: 27" },
   { id:"instagram", secao:"Seu perfil", tipo:"text", obrig:false, titulo:"Qual é o seu Instagram?", sub:"Seu @ para que possamos te conhecer melhor. (Opcional)", ph:"@seuinstagram" },
+  { id:"profissao", secao:"Seu perfil", tipo:"text", obrig:true, titulo:"Qual é a sua profissão?", sub:"Assim entendemos melhor a sua rotina.", ph:"Ex: advogada, motorista, estudante..." },
   { id:"experiencia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Você já treina musculação regularmente?", sub:"Se sim, há quanto tempo?",
     opcoes:["Não treino ainda","Treino há menos de 6 meses","Treino entre 6 meses e 1 ano","Treino há mais de 1 ano","Já treinei, mas estou parado(a)"] },
-  { id:"objetivo", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Qual é o seu objetivo principal hoje?", sub:"Escolha o que mais pesa para você agora.",
+  { id:"academia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Onde você treina atualmente?", sub:"<em>Isso me ajuda a entender sua estrutura</em> e os equipamentos que você tem disponíveis.",
+    opcoes:["Academia de condomínio","Academia de bairro","Academia de rede","Academia premium","Estúdio / boutique","Treino em casa"], pts:[0,0,0,1,1,0] },
+  { id:"objetivo", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"Qual é o seu objetivo principal hoje?", sub:"Escolha o que mais pesa para você agora.",
     opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho / força"] },
-  { id:"situacao", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Qual situação mais acontece com você hoje?", sub:"Escolha a que mais se encaixa na sua realidade.",
-    opcoes:["Começo a treinar e fazer dieta, mas não consigo manter","Treino com frequência, mas não vejo evolução","Tenho dificuldade em manter uma boa alimentação","Minha rotina me impede de ter constância","Falta direção sobre o que realmente devo fazer"] },
+  { id:"situacao", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"Qual situação mais acontece com você hoje?", sub:"Escolha a que mais se encaixa na sua realidade.",
+    opcoes:["Começo a treinar e fazer dieta, mas não consigo manter","Treino com frequência, mas não vejo evolução","Sinto que poderia estar muito melhor pelo tempo que já treino","Minha rotina me impede de ter constância","Não sei o que estou fazendo errado e quero resolver de vez"] },
   { id:"seis_meses", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Se você pudesse se ver daqui a 6 meses, como gostaria de estar?", sub:"<em>Não é só sobre o físico</em> — como você quer que sua rotina e seus hábitos estejam?", ph:"Descreva com suas palavras..." },
-  { id:"por_que_agora", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Por que decidiu buscar ajuda exatamente agora?", sub:"<em>Aqui é um lugar seguro</em> — se quiser, pode se aprofundar na resposta.", ph:"Pode falar à vontade..." },
-  { id:"ja_investiu", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Quanto você já investiu na sua saúde física?", sub:"Já contratou personal, nutricionista ou consultoria? Conte sobre tempo e dinheiro investidos.", ph:"Ex: Já fiz 6 meses de personal, nunca tive consultoria online..." },
+  { id:"gasto_atual", secao:"Investimento", tipo:"choice", obrig:true, titulo:"Hoje, somando academia, alimentação e suplementos, quanto você investe por mês?", sub:"Uma média aproximada já ajuda.",
+    opcoes:["Menos de R$200","Entre R$200 e R$400","Entre R$400 e R$600","Entre R$600 e R$900","Mais de R$900"], pts:[0,1,1,2,2] },
   { id:"comprometimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Qual será o seu nível de comprometimento?", sub:"Esta resposta <em>não define</em> se você será aceito(a) ou não.",
-    opcoes:["Quero melhorar, mas sem mudar demais meus hábitos","Estou disposto(a) a me comprometer 100% — quero mudar de vida","Não quero abrir mão de nada do que faço hoje"],
+    opcoes:["Quero melhorar, mas sem mudar demais meus hábitos","Estou disposto(a) a me comprometer 100% — quero mudar de vida","Não quero abrir mão de nada do que faço hoje"], pts:[1,3,-10],
     nota:"<strong>IMPORTANTE:</strong> muita gente subestima essa resposta por insegurança e acaba entrando em formatos que não entregam o que realmente precisa. Seja honesto(a) com você." },
-  { id:"investimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Qual faixa de investimento mensal você estaria disposto(a) a assumir?", sub:"Para um acompanhamento sério e contínuo.",
-    opcoes:["Até R$150 por mês","Entre R$150 e R$250 por mês","Entre R$250 e R$400 por mês","Acima de R$400 por mês"] },
-  { id:"indicacao", secao:"Quase lá", tipo:"text", obrig:false, titulo:"Você veio por indicação de algum aluno(a) da {marca}?", sub:"Se sim, diga o nome. Se não, pode deixar em branco.", ph:"Nome de quem indicou (opcional)" },
-  { id:"por_que_escolheu", secao:"Quase lá", tipo:"textarea", obrig:true, titulo:"O que te fez pensar em {treinador} e na {marca} para esse momento?", sub:"Por qual motivo nos escolheu?", ph:"Conte com suas palavras..." }
+  { id:"investimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Qual faixa de investimento mensal você estaria disposto(a) a assumir na consultoria?", sub:"Para um acompanhamento sério e contínuo.",
+    opcoes:["Até R$150 por mês","Entre R$150 e R$250 por mês","Entre R$250 e R$400 por mês","Acima de R$400 por mês"], pts:[0,1,2,3] },
+  { id:"por_que_escolheu", secao:"Quase lá", tipo:"textarea", obrig:true, titulo:"O que te fez pensar em {treinador} e na {marca} para esse momento?", sub:"Por qual motivo nos escolheu? <em>Se veio por indicação</em>, conte quem indicou.", ph:"Conte com suas palavras..." }
 ];
+
+/* Regras do perfil final (pontuação = soma dos "pts" das respostas)
+   - Premium:   comprometimento 100% e pontuação >= 6  → resultado + WhatsApp
+   - Essencial: pontuação >= 3                          → resultado + WhatsApp
+   - Abaixo disso                                       → tela "Formulário recebido" */
+const NOTA_PREMIUM = 6, NOTA_QUALIFICADO = 3;
 
 /* ===================================================================== */
 const respostas = {};
@@ -154,6 +171,7 @@ let atual = -1; // -1 = tela de boas-vindas
 const card = document.getElementById("card");
 const txt = s => s.replace(/\{marca\}/g, CONFIG.marca).replace(/\{treinador\}/g, CONFIG.treinador);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LETRAS = "ABCDEFGH";
 
 document.getElementById("topo").innerHTML = CONFIG.logoUrl
   ? `<img src="${esc(CONFIG.logoUrl)}" alt="${esc(CONFIG.marca)}">`
@@ -167,8 +185,8 @@ function boasVindas(){
   card.innerHTML = `<div class="entra">
     <span class="selo">Diagnóstico gratuito</span>
     <h1>Descubra o acompanhamento ideal para o seu objetivo</h1>
-    <p class="sub">Responda <em>14 perguntas rápidas</em> (leva cerca de 3 minutos) e receba o seu resultado na hora.</p>
-    <ul class="lista"><li>Entenda o que está travando sua evolução</li><li>Veja qual formato de consultoria combina com você</li><li>Fale direto com ${esc(CONFIG.treinador)} no final</li></ul>
+    <p class="sub">Responda <em>${ETAPAS.length} perguntas rápidas</em> (cerca de 3 minutos) e veja o seu resultado na hora.</p>
+    <ul class="lista"><li>Entenda o que está travando sua evolução</li><li>Descubra qual formato de consultoria combina com você</li><li>Fale direto com ${esc(CONFIG.treinador)} no final</li></ul>
     <button class="btn" id="comecar">Começar diagnóstico →</button>
   </div>`;
   document.getElementById("comecar").onclick = () => ir(0);
@@ -187,14 +205,15 @@ function render(){
   const val = respostas[e.id] || "";
   let campo = "";
   if(e.tipo === "choice"){
-    campo = `<div class="opcoes">${e.opcoes.map(o =>
-      `<button type="button" class="op${val===o?" sel":""}" data-v="${esc(o)}"><span class="bola"></span><span>${esc(o)}</span></button>`).join("")}</div>`;
+    campo = `<div class="opcoes">${e.opcoes.map((o,k) =>
+      `<button type="button" class="op${val===o?" sel":""}" data-v="${esc(o)}"><span class="letra">${LETRAS[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
   } else if(e.tipo === "textarea"){
     campo = `<textarea id="in" placeholder="${esc(e.ph||"")}">${esc(val)}</textarea>`;
   } else {
     const t = e.tipo === "number" ? 'type="number" inputmode="numeric" min="10" max="99"' : e.tipo === "tel" ? 'type="tel" inputmode="tel" autocomplete="tel"' : 'type="text"';
     campo = `<input id="in" ${t} placeholder="${esc(e.ph||"")}" value="${esc(val)}" ${e.id==="nome"?'autocomplete="name"':""}>`;
   }
+  const dica = e.tipo === "choice" ? `Pressione <b>${LETRAS.slice(0,e.opcoes.length).split("").join(" / ")}</b> no teclado` : e.tipo === "textarea" ? "" : "Pressione <b>Enter ↵</b>";
   card.innerHTML = `
     <div class="topo"><span>${esc(e.secao)}</span><span class="cont">${i} / ${n}</span></div>
     <div class="barra"><i style="width:${(i-1)/n*100}%"></i></div>
@@ -207,7 +226,8 @@ function render(){
       ${e.nota ? `<div class="nota">${e.nota}</div>` : ""}
       <div class="erro" id="erro"></div>
       <button class="btn" id="seguir">${i===n ? "Ver meu resultado →" : "Continuar →"}</button>
-      <button class="voltar" id="voltar">← Voltar</button>
+      ${dica ? `<p class="dica">${dica}</p>` : ""}
+      ${atual > 0 ? `<button class="voltar" id="voltar">← Voltar</button>` : `<button class="voltar" id="voltar">← Início</button>`}
     </div>`;
   requestAnimationFrame(()=>{ card.querySelector(".barra i").style.width = `${i/n*100}%`; });
 
@@ -217,16 +237,30 @@ function render(){
     if(e.tipo !== "textarea") inp.addEventListener("keydown", ev => { if(ev.key === "Enter"){ ev.preventDefault(); avancar(); } });
     if(matchMedia("(hover:hover)").matches) inp.focus();
   }
-  card.querySelectorAll(".op").forEach(b => b.onclick = () => {
-    card.querySelectorAll(".op").forEach(x => x.classList.remove("sel"));
-    b.classList.add("sel");
-    respostas[e.id] = b.dataset.v;
-    document.getElementById("erro").textContent = "";
-    if(!e.nota) setTimeout(avancar, 280); // avança sozinho (exceto quando há aviso para ler)
-  });
+  card.querySelectorAll(".op").forEach(b => b.onclick = () => escolher(b));
   document.getElementById("seguir").onclick = avancar;
   document.getElementById("voltar").onclick = () => ir(atual - 1);
 }
+
+function escolher(b){
+  const e = ETAPAS[atual];
+  card.querySelectorAll(".op").forEach(x => x.classList.remove("sel"));
+  b.classList.add("sel");
+  respostas[e.id] = b.dataset.v;
+  document.getElementById("erro").textContent = "";
+  if(!e.nota) setTimeout(avancar, 280); // avança sozinho (exceto quando há aviso para ler)
+}
+
+// atalhos de teclado: letras A, B, C... e Enter
+document.addEventListener("keydown", ev => {
+  if(atual < 0 || atual >= ETAPAS.length || !ETAPAS[atual]) return;
+  const e = ETAPAS[atual];
+  if(e.tipo !== "choice" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const k = LETRAS.indexOf(ev.key.toUpperCase());
+  const ops = card.querySelectorAll(".op");
+  if(k >= 0 && k < ops.length){ escolher(ops[k]); }
+  else if(ev.key === "Enter"){ ev.preventDefault(); avancar(); }
+});
 
 function validar(e){
   const inp = document.getElementById("in");
@@ -241,7 +275,7 @@ function validar(e){
 
 let ocupado = false;
 function avancar(){
-  if(ocupado) return;
+  if(ocupado || atual < 0 || !ETAPAS[atual]) return;
   const erro = validar(ETAPAS[atual]);
   if(erro){ document.getElementById("erro").textContent = erro; return; }
   ocupado = true; setTimeout(()=>ocupado=false, 350);
@@ -255,31 +289,42 @@ function ir(k){
 }
 
 function calcularPerfil(){
-  const comp = respostas.comprometimento || "";
-  const faixa = ETAPAS.find(e=>e.id==="investimento").opcoes.indexOf(respostas.investimento);
-  if(comp.startsWith("Não quero")) return "inicio";
-  if(comp.includes("100%") && faixa >= 2) return "premium";
-  return "essencial";
+  let pts = 0;
+  ETAPAS.forEach(e => { if(e.pts){ const k = e.opcoes.indexOf(respostas[e.id]); if(k >= 0) pts += e.pts[k]; } });
+  const comp100 = (respostas.comprometimento || "").includes("100%");
+  const perfil = comp100 && pts >= NOTA_PREMIUM ? "premium" : pts >= NOTA_QUALIFICADO ? "essencial" : "recebido";
+  return { perfil, pts };
 }
 
 function resultado(){
-  const chave = calcularPerfil(), p = CONFIG.planos[chave];
-  respostas.perfil = p.nome;
-  const primeiro = (respostas.nome || "").split(" ")[0];
+  atual = ETAPAS.length;
+  const { perfil, pts } = calcularPerfil();
+  const p = CONFIG.planos[perfil];
+  respostas.perfil = p ? p.nome : "Avaliar (baixa qualificação)";
+  respostas.pontuacao = String(pts);
 
-  // 1) salva no Netlify Forms (se o site estiver no Netlify)
+  // 1) salva no Netlify Forms (funciona quando o site está publicado no Netlify)
   const dados = new URLSearchParams({ "form-name":"diagnostico", ...respostas });
   fetch("/", { method:"POST", headers:{ "Content-Type":"application/x-www-form-urlencoded" }, body:dados.toString() }).catch(()=>{});
 
-  // 2) monta a mensagem do WhatsApp com o resumo
-  const L = id => ETAPAS.find(e=>e.id===id);
+  if(!p){
+    card.innerHTML = `<div class="entra centro">
+      <div class="check">✓</div>
+      <h1>${esc(CONFIG.recebido.titulo)}</h1>
+      <p class="res-texto">${esc(CONFIG.recebido.texto)}</p>
+    </div>`;
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+
+  // 2) monta a mensagem do WhatsApp com o resumo das respostas
   let msg = `Olá, ${CONFIG.treinador}! Acabei de fazer o diagnóstico. Meu perfil indicou: *${p.nome}*.\n\n`;
   ETAPAS.forEach(e => { if(respostas[e.id]) msg += `*${txt(e.titulo)}*\n${respostas[e.id]}\n\n`; });
   const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.trim())}`;
+  const primeiro = (respostas.nome || "").split(" ")[0];
 
   card.innerHTML = `<div class="entra">
-    <div class="barra"><i style="width:100%"></i></div>
-    <span class="selo" style="margin-top:14px">${esc(CONFIG.marca)}</span>
+    <span class="selo">${esc(CONFIG.marca)}</span>
     <p class="res-pre">${esc(primeiro)}, o seu perfil indica</p>
     <div class="res-titulo">${esc(p.nome)}</div>
     <p class="res-texto">${esc(p.texto)}</p>
