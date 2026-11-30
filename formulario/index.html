@@ -124,7 +124,7 @@
 <!-- Formulário oculto: permite que o Netlify Forms salve as respostas (painel do Netlify > Forms) -->
 <form name="diagnostico" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="nome"><input name="whatsapp"><input name="idade"><input name="instagram">
-  <input name="profissao"><input name="experiencia"><input name="academia"><input name="objetivo"><input name="situacao">
+  <input name="profissao"><input name="experiencia"><input name="academia"><input name="nutricao"><input name="objetivo"><input name="situacao">
   <textarea name="seis_meses"></textarea><input name="gasto_atual"><input name="comprometimento"><input name="investimento">
   <textarea name="por_que_escolheu"></textarea><input name="perfil"><input name="pontuacao"><input name="origem">
 </form>
@@ -135,8 +135,9 @@
    ===================================================================== */
 const CONFIG = {
   marca: "TEAM COLLAZO",
-  falarCom: "a TEAM COLLAZO",          // usado em "Fale direto com ..."
+  falarCom: "o TEAM COLLAZO",          // usado em "Fale direto com ..."
   whatsapp: "5513996378584",          // DDI + DDD + número, só dígitos
+  planilha: "",                       // link do App da Web do Google Apps Script (ver google-planilha.gs)
   planos: {
     premium:   { nome: "Consultoria <span>Premium</span>",
                  texto: "Você está pronto(a) para mudar de verdade e entende o valor de um acompanhamento sério. Seu perfil é o ideal para o acompanhamento completo, com ajustes frequentes e suporte próximo.",
@@ -175,6 +176,8 @@ const ETAPAS = [
     opcoes:["Não treino ainda","Treino há menos de 6 meses","Treino entre 6 meses e 1 ano","Treino há mais de 1 ano","Já treinei, mas estou parado(a)"] },
   { id:"academia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Onde você treina hoje?", sub:"Isso ajuda a entender a sua estrutura e os equipamentos disponíveis.",
     opcoes:["Academia de condomínio","Academia de bairro","Academia de rede","Academia premium","Estúdio / boutique","Treino em casa"], pts:[0,0,0,1,1,0] },
+  { id:"nutricao", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Você faz acompanhamento nutricional?", sub:"Treino e alimentação andam juntos. Conte como está essa parte hoje.",
+    opcoes:["Sim, faço acompanhamento com nutricionista","Já fiz, mas parei","Sigo uma dieta por conta própria","Nunca fiz acompanhamento nutricional"], pts:[1,0,0,0] },
   { id:"objetivo", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"Qual é o seu objetivo principal?", sub:"Escolha o que mais pesa para você agora.",
     opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho e força"] },
   { id:"situacao", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"O que mais acontece com você hoje?", sub:"Escolha a que mais se encaixa na sua realidade.",
@@ -187,7 +190,7 @@ const ETAPAS = [
     nota:"<b>Importante:</b> muita gente subestima essa resposta por insegurança e acaba entrando em formatos que não entregam o que realmente precisa. Seja honesto(a) com você." },
   { id:"investimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Quanto você investiria na consultoria?", sub:"Faixa mensal para um acompanhamento sério e contínuo.",
     opcoes:["Até R$150 por mês","Entre R$150 e R$250 por mês","Entre R$250 e R$400 por mês","Acima de R$400 por mês"], pts:[0,1,2,3] },
-  { id:"por_que_escolheu", secao:"Última pergunta", tipo:"textarea", obrig:true, titulo:"Por que a TEAM COLLAZO?", sub:"O que te fez escolher a gente para esse momento? Se veio por indicação, conte quem indicou.", ph:"Conte com suas palavras" }
+  { id:"por_que_escolheu", secao:"Última pergunta", tipo:"textarea", obrig:true, titulo:"Por que o TEAM COLLAZO?", sub:"O que te fez escolher a gente para esse momento? Se veio por indicação, conte quem indicou.", ph:"Conte com suas palavras" }
 ];
 
 /* Regras do perfil final (pontuação = soma dos "pts")
@@ -341,6 +344,10 @@ function resultado(){
 
   const dados = new URLSearchParams({ "form-name":"diagnostico", ...respostas });
   fetch("/", { method:"POST", headers:{ "Content-Type":"application/x-www-form-urlencoded" }, body:dados.toString() }).catch(()=>{});
+  if(CONFIG.planilha){
+    const linha = new URLSearchParams({ data: new Date().toLocaleString("pt-BR"), ...respostas });
+    fetch(CONFIG.planilha, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"application/x-www-form-urlencoded" }, body:linha.toString() }).catch(()=>{});
+  }
 
   if(!p){
     tela.innerHTML = `<div class="entra">
@@ -352,7 +359,7 @@ function resultado(){
     return;
   }
 
-  let msg = `Olá! Acabei de fazer o diagnóstico da ${CONFIG.marca}. Meu perfil indicou: *${semTags(p.nome)}*.\n\n`;
+  let msg = `Olá! Acabei de fazer o diagnóstico do ${CONFIG.marca}. Meu perfil indicou: *${semTags(p.nome)}*.\n\n`;
   ETAPAS.forEach(e => { if(respostas[e.id]) msg += `*${e.titulo}*\n${respostas[e.id]}\n\n`; });
   const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.trim())}`;
   const primeiro = (respostas.nome || "").split(" ")[0];
