@@ -193,13 +193,10 @@ const CONFIG = {
 const ETAPAS = [
   { id:"objetivo", secao:"Para começar", tipo:"choice", obrig:true, titulo:"O que você <span class='v'>busca</span> hoje no acompanhamento?", sub:"Escolha o que mais pesa para você agora.",
     opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho e força"], frase:["emagrecer","ganhar massa","definir o corpo","ter mais saúde e disposição","ganhar desempenho e força"] },
-  { id:"contato", tipo:"grupo", secao:"Primeiro contato", titulo:"Vamos montar o seu plano para <span class='v'>{objetivo}</span>", sub:"Agora seus dados para a gente falar com você.",
-    campos:[
-      { id:"nome", tipo:"text", rotulo:"Nome e sobrenome", ph:"Seu nome completo", obrig:true, auto:"name" },
-      { id:"whatsapp", tipo:"tel", rotulo:"WhatsApp", ph:"(11) 91234-5678", obrig:true, auto:"tel" },
-      { id:"idade", tipo:"number", rotulo:"Idade", ph:"Ex: 27", obrig:true },
-      { id:"instagram", tipo:"text", rotulo:"Instagram", ph:"@seuinstagram", obrig:false }
-    ] },
+  { id:"nome", secao:"Primeiro contato", tipo:"text", obrig:true, auto:"name", titulo:"Vamos montar o seu plano para <span class='v'>{objetivo}</span>. Qual é o seu nome?", sub:"Nome e sobrenome.", ph:"Seu nome completo" },
+  { id:"whatsapp", secao:"Primeiro contato", tipo:"tel", obrig:true, auto:"tel", titulo:"Qual é o seu <span class='v'>WhatsApp</span>?", sub:"É por lá que vamos falar com você.", ph:"(11) 91234-5678" },
+  { id:"idade", secao:"Primeiro contato", tipo:"number", obrig:true, titulo:"Qual é a sua <span class='v'>idade</span>?", sub:"Isso nos ajuda a entender melhor a sua fase.", ph:"Ex: 27" },
+  { id:"instagram", secao:"Primeiro contato", tipo:"text", obrig:false, titulo:"Qual é o seu <span class='v'>Instagram</span>?", sub:"Seu @ para a gente te conhecer melhor. (Opcional)", ph:"@seuinstagram" },
   { id:"profissao", secao:"Sua rotina", tipo:"text", obrig:true, titulo:"Qual é a sua <span class='v'>profissão</span>?", sub:"Assim entendemos melhor o seu dia a dia.", ph:"Ex: advogada, motorista, estudante" },
   { id:"experiencia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Você já treina <span class='v'>musculação</span>?", sub:"Se sim, há quanto tempo?",
     opcoes:["Não treino ainda","Treino há menos de 6 meses","Treino entre 6 meses e 1 ano","Treino há mais de 1 ano","Já treinei, mas estou parado(a)"] },
@@ -395,7 +392,7 @@ function calcularPerfil(){
 
 function rotuloDe(id){
   for(const e of ETAPAS){
-    if(e.id === id) return semTags(e.titulo).replace("{objetivo}","...");
+    if(e.id === id) return e.id === "nome" ? "Nome" : semTags(e.titulo);
     if(e.campos){ const c = e.campos.find(c=>c.id===id); if(c) return c.rotulo; }
   }
   return id;
@@ -424,7 +421,7 @@ function resultado(){
     return;
   }
 
-  const ids = ["nome","whatsapp","idade","instagram", ...ETAPAS.filter(e=>e.tipo!=="grupo").map(e=>e.id)];
+  const ids = ETAPAS.filter(e=>e.tipo!=="grupo").map(e=>e.id);
   let msg = `Olá! Acabei de fazer o diagnóstico da ${CONFIG.marca}. Meu perfil indicou: *${p.nome}*.\n\n`;
   ids.forEach(id => { if(respostas[id]) msg += `*${rotuloDe(id)}*\n${respostas[id]}\n\n`; });
   const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.trim())}`;
