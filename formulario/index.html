@@ -171,7 +171,7 @@
 const CONFIG = {
   marca: "TEAM COLLAZO",
   falarCom: "a TEAM COLLAZO",          // usado em "Fale direto com ..."
-  whatsapp: "5500000000000",          // DDI + DDD + número, só dígitos (ex: 5511912345678)
+  whatsapp: "5513996378584",          // DDI + DDD + número, só dígitos (ex: 5511912345678)
   planos: {
     premium:   { nome: "Consultoria Premium",
                  texto: "Você está pronto(a) para mudar de verdade e entende o valor de um acompanhamento sério. Seu perfil é o ideal para o acompanhamento completo, com ajustes frequentes e suporte próximo.",
@@ -191,7 +191,9 @@ const CONFIG = {
    "pts" = pontos que cada opção soma no cálculo do perfil
    ===================================================================== */
 const ETAPAS = [
-  { id:"contato", tipo:"grupo", secao:"Primeiro contato", titulo:"Vamos nos <span class='v'>conhecer</span>", sub:"Antes de tudo, seus dados para a gente falar com você.",
+  { id:"objetivo", secao:"Para começar", tipo:"choice", obrig:true, titulo:"O que você <span class='v'>busca</span> hoje no acompanhamento?", sub:"Escolha o que mais pesa para você agora.",
+    opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho e força"], frase:["emagrecer","ganhar massa","definir o corpo","ter mais saúde e disposição","ganhar desempenho e força"] },
+  { id:"contato", tipo:"grupo", secao:"Primeiro contato", titulo:"Vamos montar o seu plano para <span class='v'>{objetivo}</span>", sub:"Agora seus dados para a gente falar com você.",
     campos:[
       { id:"nome", tipo:"text", rotulo:"Nome e sobrenome", ph:"Seu nome completo", obrig:true, auto:"name" },
       { id:"whatsapp", tipo:"tel", rotulo:"WhatsApp", ph:"(11) 91234-5678", obrig:true, auto:"tel" },
@@ -203,8 +205,6 @@ const ETAPAS = [
     opcoes:["Não treino ainda","Treino há menos de 6 meses","Treino entre 6 meses e 1 ano","Treino há mais de 1 ano","Já treinei, mas estou parado(a)"] },
   { id:"academia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Onde você <span class='v'>treina</span> hoje?", sub:"Isso ajuda a entender a sua estrutura e os equipamentos disponíveis.",
     opcoes:["Academia de condomínio","Academia de bairro","Academia de rede","Academia premium","Estúdio / boutique","Treino em casa"], pts:[0,0,0,1,1,0] },
-  { id:"objetivo", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"Qual é o seu <span class='v'>objetivo</span> principal?", sub:"Escolha o que mais pesa para você agora.",
-    opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho e força"] },
   { id:"situacao", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"O que mais <span class='v'>acontece</span> com você hoje?", sub:"Escolha a que mais se encaixa na sua realidade.",
     opcoes:["Começo a treinar e fazer dieta, mas não consigo manter","Treino com frequência, mas não vejo evolução","Sinto que poderia estar muito melhor pelo tempo que já treino","Minha rotina me impede de ter constância","Não sei o que estou fazendo errado e quero resolver de vez"] },
   { id:"seis_meses", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Como você quer estar daqui a <span class='v'>6 meses</span>?", sub:"<em>Não é só sobre o físico.</em> Como você quer que sua rotina e seus hábitos estejam?", ph:"Descreva com suas palavras" },
@@ -280,6 +280,11 @@ function inputHTML(c, rotulo, n){
     <input id="f_${c.id}" data-id="${c.id}" ${t} placeholder="${esc(c.ph||"")}" value="${esc(val)}" ${c.auto?`autocomplete="${c.auto}"`:""}>`;
 }
 
+function fraseObjetivo(){
+  const e = ETAPAS.find(x=>x.id==="objetivo"), k = e.opcoes.indexOf(respostas.objetivo);
+  return k >= 0 ? esc(e.frase[k]) : "evoluir";
+}
+
 function render(){
   const e = ETAPAS[atual];
   cabecalho(atual);
@@ -297,7 +302,7 @@ function render(){
   tela.innerHTML = `<div class="entra">
     <div class="numero-fundo">${pad(atual+1)}</div>
     <div class="secao">${esc(e.secao)}</div>
-    <h1>${e.titulo}</h1>
+    <h1>${e.titulo.replace("{objetivo}", fraseObjetivo())}</h1>
     ${e.sub ? `<p class="sub">${e.sub}</p>` : ""}
     ${corpo}
     ${e.nota ? `<div class="nota">${e.nota}</div>` : ""}
@@ -390,7 +395,7 @@ function calcularPerfil(){
 
 function rotuloDe(id){
   for(const e of ETAPAS){
-    if(e.id === id) return semTags(e.titulo);
+    if(e.id === id) return semTags(e.titulo).replace("{objetivo}","...");
     if(e.campos){ const c = e.campos.find(c=>c.id===id); if(c) return c.rotulo; }
   }
   return id;
