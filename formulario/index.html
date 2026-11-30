@@ -3,144 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#F6F2EC">
 <title>Diagnóstico TEAM COLLAZO</title>
 <meta name="description" content="Diagnóstico gratuito TEAM COLLAZO: descubra o acompanhamento ideal para o seu objetivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800;1,900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ============ CORES (troque aqui) ============ */
+  /* ============ CORES (troque aqui) ============
+     Para a versão escura, mude data-tema="claro" para data-tema="escuro" na tag <html>... ou em CONFIG.tema */
   :root{
-    --vermelho:#E10600;
-    --vermelho-claro:#FF3B30;
-    --preto:#080808;
-    --grafite:#121212;
-    --linha:#2A2A2A;
-    --campo:#161616;
-    --branco:#F5F5F2;
-    --cinza:#9A9A9A;
-    --whats:#25D366;
-    --inclina:-10deg;
+    --fundo:#F6F2EC;      /* marfim */
+    --superficie:#FFFDF9;
+    --texto:#151413;
+    --suave:#7A736B;
+    --linha:#E4DDD3;
+    --vermelho:#C1121F;   /* destaque da marca */
+    --botao:#151413;
+    --botao-texto:#FFFFFF;
+    --whats:#1FAF5A;
+  }
+  [data-tema="escuro"]{
+    --fundo:#0D0D0D; --superficie:#151515; --texto:#F3EFE9; --suave:#9A938B; --linha:#2A2826;
+    --vermelho:#E5383B; --botao:#F3EFE9; --botao-texto:#0D0D0D;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
-  body{background:var(--preto);color:var(--branco);font-family:'Barlow',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-    background-image:
-      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-    background-size:44px 44px}
-  /* faixa diagonal vermelha de fundo */
-  body::before{content:"";position:fixed;top:-20vh;right:-30vw;width:55vw;height:140vh;background:linear-gradient(180deg,var(--vermelho),#7a0300);transform:skewX(var(--inclina));opacity:.13;pointer-events:none;z-index:0}
-  body::after{content:"";position:fixed;top:-20vh;right:-8vw;width:2px;height:140vh;background:var(--vermelho);transform:skewX(var(--inclina));opacity:.5;pointer-events:none;z-index:0}
+  body{background:var(--fundo);color:var(--texto);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:0 24px 48px;min-height:100vh;display:flex;flex-direction:column}
 
-  .wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 20px 40px;min-height:100vh;display:flex;flex-direction:column}
-  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 18px}
-  header svg{height:40px;width:auto;display:block}
-  .etapa-tag{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);white-space:nowrap}
-  .etapa-tag b{color:var(--branco);font-size:20px}
+  header{padding:30px 0 22px;display:flex;justify-content:center;color:var(--texto)}
+  header svg{height:30px;width:auto;display:block}
+  .barra{height:2px;background:var(--linha);margin-bottom:44px;position:relative;overflow:hidden}
+  .barra i{position:absolute;left:0;top:0;bottom:0;background:var(--vermelho);transition:width .6s cubic-bezier(.4,0,.2,1)}
 
-  /* progresso em segmentos inclinados */
-  .progresso{display:flex;gap:5px;margin-bottom:34px}
-  .progresso i{flex:1;height:7px;background:var(--linha);transform:skewX(var(--inclina));transition:background .35s}
-  .progresso i.ok{background:color-mix(in srgb,var(--vermelho) 55%,var(--linha))}
-  .progresso i.agora{background:var(--vermelho);box-shadow:0 0 14px color-mix(in srgb,var(--vermelho) 70%,transparent)}
+  main{flex:1}
+  .topo{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--suave);margin-bottom:18px}
+  .topo .n{color:var(--texto)}
+  .topo .traco{width:22px;height:1px;background:var(--linha)}
+  h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:40px;line-height:1.08;letter-spacing:-.3px}
+  h1 em{font-style:italic;color:var(--vermelho)}
+  .sub{color:var(--suave);margin-top:14px;font-size:15.5px;max-width:470px}
+  .sub em{font-style:normal;color:var(--texto);font-weight:600}
 
-  main{position:relative;flex:1}
-  .numero-fundo{position:absolute;right:-6px;top:-34px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:190px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none;user-select:none;z-index:-1}
-  .secao{display:inline-flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;font-size:15px;letter-spacing:2.5px;text-transform:uppercase;color:var(--vermelho-claro);margin-bottom:12px}
-  .secao::before{content:"";width:26px;height:4px;background:var(--vermelho);transform:skewX(var(--inclina))}
-  h1{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:44px;line-height:.98;text-transform:uppercase;letter-spacing:.2px}
-  h1 .v{color:var(--vermelho)}
-  .sub{color:var(--cinza);margin-top:12px;font-size:16px;max-width:520px}
-  .sub em{color:var(--branco);font-style:normal;font-weight:600;border-bottom:2px solid var(--vermelho)}
-
-  /* campos estilo linha */
-  .campos{margin-top:30px;display:flex;flex-direction:column;gap:22px}
-  .campo label{display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);margin-bottom:4px}
-  .campo label span.n{color:var(--vermelho-claro);margin-right:8px}
-  .campo label .opc{letter-spacing:1px;font-size:12px;opacity:.8}
-  input,textarea{width:100%;font:inherit;font-size:21px;font-weight:500;color:var(--branco);background:transparent;border:0;border-bottom:2px solid var(--linha);padding:10px 2px 12px;outline:none;border-radius:0;transition:border-color .2s}
-  input::placeholder,textarea::placeholder{color:#555}
-  input:focus,textarea:focus{border-bottom-color:var(--vermelho)}
-  textarea{min-height:120px;resize:vertical;font-size:18px;border:2px solid var(--linha);padding:14px 16px;background:var(--campo)}
-  textarea:focus{border-color:var(--vermelho)}
+  .campo{margin-top:34px}
+  input,textarea{width:100%;font:inherit;font-size:21px;font-weight:500;color:var(--texto);background:transparent;border:0;border-bottom:1px solid var(--linha);padding:10px 0 12px;outline:none;border-radius:0;transition:border-color .25s}
+  input::placeholder,textarea::placeholder{color:#B9B1A7}
+  [data-tema="escuro"] input::placeholder,[data-tema="escuro"] textarea::placeholder{color:#55504B}
+  input:focus,textarea:focus{border-bottom-color:var(--texto)}
+  textarea{min-height:130px;resize:vertical;font-size:17px;font-weight:400;line-height:1.6;border:1px solid var(--linha);border-radius:14px;padding:16px 18px;background:var(--superficie)}
+  textarea:focus{border-color:var(--texto)}
   input[type=number]::-webkit-inner-spin-button{display:none}
-  .campo .erro{margin-top:6px}
 
-  /* bloco de primeiro contato */
-  .bloco{margin-top:28px;background:var(--grafite);border:1px solid var(--linha);border-left:4px solid var(--vermelho);padding:22px 22px 26px;position:relative}
-  .bloco::after{content:"";position:absolute;top:-1px;right:-1px;width:44px;height:44px;background:linear-gradient(225deg,var(--vermelho) 50%,transparent 50%);opacity:.9}
-  .bloco .campos{margin-top:0}
+  .opcoes{margin-top:32px;display:flex;flex-direction:column;gap:10px}
+  .op{display:flex;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:500;color:var(--texto);background:var(--superficie);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .15s}
+  .op:hover{border-color:var(--suave)}
+  .op:active{transform:scale(.995)}
+  .op .letra{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--suave);transition:all .2s}
+  .op.sel{background:var(--botao);border-color:var(--botao);color:var(--botao-texto)}
+  .op.sel .letra{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
 
-  /* opções em paralelogramo */
-  .opcoes{margin-top:28px;display:flex;flex-direction:column;gap:12px}
-  .op{position:relative;display:flex;align-items:stretch;width:100%;text-align:left;font:inherit;color:var(--branco);background:none;border:0;cursor:pointer;padding:0 0 0 6px}
-  .op::before{content:"";position:absolute;inset:0;background:var(--campo);border:1.5px solid var(--linha);transform:skewX(var(--inclina));transition:all .18s}
-  .op .letra{position:relative;flex:none;width:44px;display:grid;place-items:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:20px;color:var(--vermelho-claro)}
-  .op .txt{position:relative;padding:15px 18px 15px 4px;font-size:16px;font-weight:500;line-height:1.35}
-  .op:hover::before{border-color:#4a4a4a;background:#1b1b1b}
-  .op.sel::before{background:var(--vermelho);border-color:var(--vermelho);box-shadow:0 10px 26px color-mix(in srgb,var(--vermelho) 35%,transparent)}
-  .op.sel .letra{color:#fff}
-  .op.sel .txt{font-weight:700}
-
-  .nota{margin-top:18px;padding:14px 16px;border:1px dashed color-mix(in srgb,var(--vermelho) 60%,transparent);font-size:14px;color:var(--cinza)}
-  .nota strong{color:var(--vermelho-claro);font-family:'Barlow Condensed',sans-serif;font-style:italic;letter-spacing:1px}
-  .erro{color:var(--vermelho-claro);font-size:14px;font-weight:600;min-height:0}
+  .nota{margin-top:20px;padding:16px 18px;border-left:2px solid var(--vermelho);background:var(--superficie);border-radius:0 12px 12px 0;font-size:14px;color:var(--suave)}
+  .nota strong{color:var(--texto);font-weight:700}
+  .erro{color:var(--vermelho);font-size:13.5px;font-weight:600;margin-top:12px}
   .erro:empty{display:none}
-  .erro-geral{margin-top:14px}
 
-  /* ações */
-  .acoes{display:flex;align-items:center;gap:22px;margin-top:34px}
-  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:21px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:none;border:0;padding:15px 34px;cursor:pointer;text-decoration:none;z-index:0;transition:transform .15s}
-  .btn::before{content:"";position:absolute;inset:0;background:var(--vermelho);transform:skewX(var(--inclina));z-index:-1;transition:filter .2s,box-shadow .2s;box-shadow:0 10px 30px color-mix(in srgb,var(--vermelho) 40%,transparent)}
-  .btn:hover::before{filter:brightness(1.12)}
+  .acoes{display:flex;align-items:center;gap:22px;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:inherit;font-size:15px;font-weight:600;letter-spacing:.4px;color:var(--botao-texto);background:var(--botao);border:0;border-radius:999px;padding:16px 30px;cursor:pointer;text-decoration:none;transition:background .25s,transform .15s}
+  .btn:hover{background:var(--vermelho);color:#fff}
   .btn:active{transform:translateY(1px)}
-  .btn .seta{width:22px;height:2px;background:#fff;position:relative}
-  .btn .seta::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border:solid #fff;border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .btn svg{flex:none}
   .btn.cheio{width:100%}
-  .btn.whats::before{background:var(--whats);box-shadow:0 10px 30px rgba(37,211,102,.3)}
-  .voltar{background:none;border:0;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);cursor:pointer;padding:8px 0}
-  .voltar:hover{color:var(--branco)}
-  .dica{font-size:13px;color:#666;margin-left:auto}
-  .dica b{color:var(--cinza)}
+  .btn.whats{background:var(--whats);color:#fff}
+  .btn.whats:hover{background:#18964C}
+  .voltar{background:none;border:0;font:inherit;font-size:14px;color:var(--suave);cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--linha)}
+  .voltar:hover{color:var(--texto)}
+  .dica{font-size:12.5px;color:var(--suave);margin-left:auto;opacity:.8}
 
   /* abertura */
-  .hero-kicker{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--vermelho-claro);font-size:16px;margin:8px 0 10px}
-  .hero h1{font-size:64px;line-height:.92}
-  .pontos{margin-top:28px;display:grid;gap:0;border-top:1px solid var(--linha)}
-  .pontos div{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:16px}
-  .pontos div b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:22px;color:var(--vermelho);min-width:30px}
-  .meta{display:flex;gap:26px;margin-top:22px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--cinza);font-size:15px}
-  .meta span b{color:var(--branco);font-size:22px;margin-right:4px}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--vermelho);margin-bottom:18px}
+  .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vermelho)}
+  .hero h1{font-size:50px;line-height:1.02}
+  .pontos{margin-top:34px;border-top:1px solid var(--linha)}
+  .pontos div{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--linha);font-size:15.5px}
+  .pontos span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--vermelho);line-height:1.3;min-width:22px}
+  .meta{margin-top:18px;font-size:13px;color:var(--suave);letter-spacing:.3px}
 
   /* resultado */
-  .res-pre{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;font-size:20px;letter-spacing:1px;text-transform:uppercase;color:var(--cinza)}
-  .res-plano{position:relative;display:inline-block;margin:10px 0 6px;padding:6px 22px 4px 14px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:50px;line-height:1;text-transform:uppercase;z-index:0}
-  .res-plano::before{content:"";position:absolute;inset:0;background:var(--vermelho);transform:skewX(var(--inclina));z-index:-1}
-  .res-texto{color:#cfcfcf;margin-top:16px;font-size:16.5px}
-  .lista{margin:22px 0 4px;display:grid;gap:10px;list-style:none}
-  .lista li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
-  .lista li::before{content:"";flex:none;width:16px;height:7px;margin-top:9px;background:var(--vermelho);transform:skewX(var(--inclina))}
-  .pe{font-size:14px;color:var(--cinza);margin-top:14px}
-  .ok-icone{width:74px;height:74px;display:grid;place-items:center;margin-bottom:22px;position:relative;z-index:0}
-  .ok-icone::before{content:"";position:absolute;inset:0;background:var(--vermelho);transform:skewX(var(--inclina));z-index:-1}
+  .res-pre{font-size:15px;color:var(--suave);margin-top:4px}
+  .res-plano{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:52px;line-height:1;margin:8px 0 20px}
+  .res-plano em{font-style:italic;color:var(--vermelho)}
+  .res-texto{color:var(--suave);font-size:16px}
+  .lista{margin:24px 0 8px;list-style:none;border-top:1px solid var(--linha)}
+  .lista li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--linha);font-size:15.5px}
+  .lista li::before{content:"";flex:none;width:14px;height:1px;background:var(--vermelho);transform:translateY(-4px)}
+  .pe{font-size:13.5px;color:var(--suave);margin-top:14px;text-align:center}
+  .selo-ok{width:56px;height:56px;border-radius:50%;border:1px solid var(--vermelho);display:grid;place-items:center;color:var(--vermelho);margin-bottom:26px}
 
-  footer{position:relative;z-index:1;text-align:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#555;padding:10px 20px 28px}
+  footer{text-align:center;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--suave);opacity:.7;padding:8px 24px 30px}
 
-  .entra{animation:entra .4s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes entra{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+  .entra{animation:entra .5s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
   @media (max-width:520px){
-    header svg{height:32px}
-    h1{font-size:36px}
-    .hero h1{font-size:50px}
-    .numero-fundo{font-size:140px;top:-22px}
+    .wrap{padding:0 22px 40px}
+    header{padding:24px 0 18px}
+    header svg{height:26px}
+    .barra{margin-bottom:34px}
+    h1{font-size:34px}
+    .hero h1{font-size:42px}
     input{font-size:19px}
-    .bloco{padding:18px 16px 22px}
-    .btn{font-size:19px;padding:14px 28px}
     .dica{display:none}
-    .res-plano{font-size:40px}
+    .res-plano{font-size:44px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -148,71 +122,73 @@
 <body>
 <div class="wrap">
   <header>
-    <svg viewBox="0 0 2432 768" role="img" aria-label="TEAM COLLAZO"><path fill="#FFFFFF" fill-rule="evenodd" d="M64.3 734.6C54.2 731.4 42.2 721.0 35.5 709.5C29.7 699.7 29.9 677.0 36.0 653.1C37.6 646.6 39.6 636.6 40.5 630.9C41.3 625.2 43.1 616.5 44.5 611.5C45.9 606.6 47.5 598.7 48.1 594.0C48.7 589.3 50.5 580.2 52.1 573.6C53.8 567.1 55.5 558.1 56.1 553.6C56.6 549.2 58.4 540.3 60.0 533.8C61.7 527.4 63.5 518.7 64.0 514.3C64.6 510.0 66.6 500.0 68.5 492.0C70.3 484.0 72.1 474.8 72.5 471.5C72.9 468.2 74.4 460.3 76.0 454.0C77.6 447.7 79.6 437.6 80.5 431.6C85.3 399.2 97.6 382.2 122.5 373.9L132.5 370.5L276.0 370.5C410.2 370.5 419.8 370.6 422.2 372.2C427.4 375.6 426.8 378.3 417.5 394.5C412.4 403.4 410.1 410.0 408.4 421.3C407.5 426.9 405.5 436.5 404.0 442.6C402.4 448.7 400.6 457.7 399.9 462.6C397.8 479.1 392.9 484.0 378.5 484.0C365.6 484.0 363.0 481.4 363.3 468.4C363.5 457.3 361.0 452.3 353.2 448.7C348.5 446.5 348.3 446.5 270.0 446.5C181.5 446.5 185.8 446.1 179.6 454.3C176.5 458.3 169.7 484.0 168.0 498.0C167.4 502.7 165.6 511.4 164.0 517.5C162.4 523.5 160.6 532.5 160.0 537.5C159.4 542.5 157.6 551.7 156.0 558.0C154.4 564.3 152.6 573.5 151.9 578.5C151.3 583.5 149.5 592.5 147.9 598.5C146.4 604.5 144.6 613.3 144.1 618.0C143.5 622.7 142.3 630.0 141.5 634.2C139.5 644.6 141.1 650.1 147.5 655.8C154.8 662.3 152.7 662.1 235.6 661.8L310.7 661.5L315.6 658.5C322.3 654.3 326.7 647.6 327.5 640.2C329.0 626.2 331.8 624.0 348.0 624.0C365.9 624.0 367.7 626.3 363.7 643.2C355.1 678.3 357.3 699.9 371.4 720.5C376.5 728.0 377.0 730.8 373.9 733.6C371.2 736.1 72.1 737.0 64.3 734.6ZM412.6 734.9C402.0 732.4 383.3 717.5 378.2 707.3C371.5 694.1 369.6 678.6 372.9 664.5C374.0 660.1 375.4 652.7 376.0 648.0C376.6 643.3 378.5 634.2 380.1 627.6C381.7 621.1 383.5 612.1 384.1 607.6C384.7 603.2 386.4 594.3 388.0 588.0C389.6 581.7 391.6 571.8 392.5 566.0C393.3 560.2 395.1 551.5 396.5 546.5C397.9 541.5 399.5 533.5 400.1 528.5C400.6 523.5 402.5 514.4 404.1 508.2C405.7 502.0 407.5 493.2 408.1 488.7C408.7 484.2 410.5 475.5 412.1 469.4C413.7 463.4 415.5 454.6 416.1 449.9C416.9 442.8 421.1 423.6 425.1 408.5C426.8 401.9 435.8 389.2 442.8 383.4C449.4 378.0 461.0 373.1 472.2 371.0C477.8 369.9 754.6 369.6 759.9 370.6C763.7 371.4 767.6 375.1 768.3 378.9C769.1 382.7 766.8 398.2 763.7 410.5C762.3 416.0 760.6 424.3 760.0 429.0C759.3 433.7 757.5 442.5 755.9 448.7C754.4 454.8 752.6 463.8 751.9 468.7C751.3 473.5 749.5 482.8 748.0 489.3C746.4 495.7 744.6 504.7 743.9 509.3C743.3 513.8 741.5 522.8 739.9 529.3C738.4 535.8 736.6 544.8 736.0 549.3C735.3 553.8 733.5 562.8 732.0 569.3C730.4 575.8 728.6 584.8 728.0 589.3C727.4 593.8 725.6 602.7 724.0 609.0C722.4 615.3 720.6 624.3 720.0 629.0C719.4 633.7 717.6 642.7 716.0 649.0C714.4 655.3 712.6 664.3 712.0 669.0C711.4 673.7 710.0 680.9 708.8 685.0C707.7 689.1 705.5 699.7 704.0 708.5C700.8 727.1 699.3 731.2 694.8 734.0C691.5 736.0 690.2 736.0 554.0 735.9C475.1 735.8 414.8 735.4 412.6 734.9ZM716.6 733.9C713.2 731.2 713.2 727.2 716.5 714.5C717.8 709.3 719.4 701.1 720.0 696.2C720.6 691.4 722.4 682.1 724.0 675.5C725.7 668.9 727.5 659.9 728.0 655.5C728.6 651.1 730.4 642.3 732.0 636.0C733.6 629.7 735.4 620.7 736.0 616.0C736.6 611.3 738.2 603.2 739.5 598.0C740.8 592.7 742.8 582.8 743.9 575.9C745.0 569.0 747.1 559.1 748.5 553.9C749.9 548.7 751.5 540.5 752.1 535.5C752.7 530.5 754.5 521.5 756.0 515.5C757.6 509.4 759.4 500.7 760.0 496.0C760.6 491.3 762.5 482.2 764.1 475.6C765.7 469.1 767.5 460.1 768.1 455.6C768.7 451.2 770.2 443.2 771.5 438.0C772.8 432.7 774.8 422.8 776.0 416.0C778.5 400.5 784.2 377.8 786.4 374.4C789.3 370.1 791.1 370.0 841.0 370.0L889.0 370.0L892.2 372.9C896.5 376.7 896.4 384.5 892.1 401.0C890.5 407.3 888.6 416.6 888.0 421.5C887.4 426.4 885.6 435.4 884.0 441.5C882.4 447.6 880.6 456.6 880.0 461.5C879.3 466.4 877.5 475.7 875.9 482.1C874.3 488.5 872.4 498.4 871.5 504.1C870.7 509.8 868.9 518.7 867.5 523.9C866.2 529.0 864.5 537.1 863.9 541.9C863.3 546.6 861.5 555.8 859.9 562.3C858.3 568.8 856.5 577.8 855.9 582.3C855.3 586.8 853.5 595.8 851.9 602.4C850.2 608.9 848.5 617.9 848.0 622.4C847.4 626.8 845.8 635.3 844.3 641.2C841.2 654.1 841.6 657.5 847.0 660.2C850.2 661.9 855.8 662.0 919.2 662.0C960.4 662.0 988.9 662.4 990.4 663.0C995.1 664.7 996.5 668.4 995.1 674.9C994.4 678.0 993.0 685.7 992.0 692.0C990.4 701.9 987.7 714.1 983.9 728.3C981.7 736.6 993.3 736.0 847.9 736.0C719.3 736.0 719.3 736.0 716.6 733.9ZM1003.3 734.8C998.1 732.3 998.1 723.1 1003.5 701.9C1004.9 696.6 1006.7 687.3 1007.5 681.4C1008.4 675.4 1010.4 665.3 1012.0 659.0C1013.6 652.7 1015.4 643.7 1016.0 639.0C1016.6 634.3 1018.4 625.2 1020.1 618.7C1021.7 612.2 1023.5 603.2 1024.1 598.7C1024.6 594.2 1026.4 585.3 1028.1 579.0C1029.7 572.7 1031.5 563.7 1032.1 559.0C1032.6 554.3 1034.4 545.3 1036.0 539.0C1037.6 532.7 1039.4 523.7 1040.0 519.0C1040.6 514.3 1042.5 505.2 1044.1 498.6C1045.7 492.1 1047.5 483.1 1048.1 478.6C1048.7 474.2 1050.5 465.2 1052.1 458.6C1053.7 452.1 1055.5 443.1 1056.1 438.6C1056.6 434.2 1058.4 425.6 1060.0 419.5C1061.6 413.4 1063.2 406.2 1063.5 403.5C1066.0 383.4 1068.5 376.6 1074.9 372.3L1078.3 370.0L1125.4 370.0C1168.2 370.0 1172.8 370.2 1176.0 371.8C1181.1 374.3 1181.8 378.1 1179.2 387.8C1178.0 392.0 1176.6 399.6 1176.0 404.5C1175.4 409.4 1173.6 418.4 1172.0 424.5C1170.4 430.6 1168.6 439.6 1168.0 444.5C1167.3 449.4 1165.5 458.7 1164.0 465.0C1162.4 471.3 1160.6 480.3 1160.0 485.0C1159.3 489.7 1157.5 498.7 1155.9 505.0C1154.3 511.3 1152.5 520.5 1151.9 525.5C1151.3 530.5 1149.5 539.5 1148.0 545.5C1146.4 551.5 1144.6 560.5 1144.0 565.5C1143.3 570.5 1141.5 579.5 1140.0 585.5C1138.4 591.5 1136.6 600.5 1136.0 605.5C1135.4 610.5 1133.5 619.9 1131.8 626.5C1127.5 644.0 1127.0 654.7 1130.3 658.5L1132.8 661.5L1204.0 662.0L1275.2 662.5L1277.7 665.5C1281.0 669.3 1280.6 678.1 1276.2 695.5C1274.5 702.1 1272.6 711.3 1272.0 716.0C1270.4 727.6 1268.0 732.7 1263.6 734.5C1259.2 736.4 1007.1 736.6 1003.3 734.8ZM1287.3 734.8C1283.2 732.8 1282.6 729.1 1284.9 719.8C1286.0 715.3 1287.4 707.7 1288.0 703.0C1288.6 698.3 1290.4 689.3 1292.0 683.0C1293.5 676.7 1295.3 667.5 1296.0 662.5C1296.6 657.5 1298.4 648.5 1300.0 642.5C1301.6 636.5 1303.4 627.5 1304.0 622.5C1304.6 617.5 1306.4 608.5 1308.0 602.5C1309.6 596.5 1311.4 587.5 1312.0 582.5C1312.6 577.5 1314.4 568.5 1316.0 562.5C1317.6 556.5 1319.4 547.5 1320.0 542.5C1320.7 537.5 1322.5 528.4 1324.1 522.1C1325.7 515.8 1327.5 506.8 1328.1 502.1C1328.7 497.4 1330.4 488.6 1332.0 482.5C1333.6 476.4 1335.4 467.4 1336.0 462.5C1336.6 457.6 1338.4 448.6 1340.0 442.5C1341.6 436.4 1343.4 427.8 1344.0 423.2C1347.3 398.6 1360.7 382.0 1383.4 374.3L1394.5 370.5L1524.3 370.5L1654.2 370.5L1656.6 373.3C1659.2 376.3 1659.6 380.3 1658.0 386.0C1657.5 387.9 1656.5 393.3 1655.9 398.0C1655.3 402.7 1653.6 411.4 1652.0 417.5C1647.4 435.2 1645.8 450.8 1648.3 454.1C1651.3 458.0 1653.9 458.4 1680.0 458.8C1708.5 459.3 1710.3 459.7 1711.9 465.5C1713.1 470.0 1711.7 481.3 1708.0 496.0C1706.4 502.3 1704.6 511.3 1704.0 516.0C1703.4 520.7 1701.6 529.7 1700.0 536.0C1698.4 542.3 1696.4 552.5 1695.6 558.5C1694.8 564.5 1692.6 574.8 1690.7 581.3C1686.8 594.7 1685.7 596.2 1674.0 604.4C1669.9 607.3 1663.3 611.9 1659.5 614.7C1655.7 617.4 1643.3 626.3 1632.0 634.3C1620.7 642.3 1610.8 649.9 1610.0 651.2C1608.8 653.1 1608.4 660.0 1608.0 691.5C1607.5 732.2 1607.4 732.6 1602.3 734.9C1600.9 735.5 1593.2 736.0 1583.9 736.0C1559.7 736.0 1558.6 734.8 1563.9 714.9C1565.5 708.6 1567.4 699.5 1568.0 694.5C1568.6 689.5 1570.4 680.8 1572.0 675.0C1573.6 669.2 1575.4 660.9 1575.9 656.5C1576.4 652.1 1577.4 646.4 1577.9 643.8C1579.2 638.1 1577.9 633.8 1574.3 631.9C1569.8 629.5 1410.4 629.9 1406.7 632.3C1402.4 635.1 1401.1 638.1 1399.9 647.1C1399.4 651.7 1397.6 660.5 1395.9 666.6C1394.3 672.8 1392.5 681.5 1392.0 686.1C1391.4 690.7 1389.4 700.8 1387.6 708.5C1385.7 716.2 1383.9 724.2 1383.5 726.2C1383.2 728.3 1381.8 731.2 1380.5 732.7L1378.2 735.5L1333.8 735.7C1304.0 735.8 1288.8 735.5 1287.3 734.8ZM1625.8 734.4C1624.3 733.6 1622.6 732.1 1622.0 731.1C1620.7 728.6 1620.6 665.3 1621.9 661.9C1624.1 655.9 1628.2 652.7 1669.5 623.5C1677.2 618.1 1689.6 609.3 1697.0 604.0C1704.4 598.7 1716.8 589.9 1724.5 584.5C1750.5 566.3 1766.4 555.0 1777.0 547.5C1782.8 543.4 1795.8 534.2 1806.0 527.0C1816.2 519.8 1828.5 511.1 1833.5 507.5C1842.6 500.9 1859.2 489.2 1880.0 474.6C1886.3 470.1 1894.0 465.0 1897.0 463.1C1907.7 456.6 1911.4 451.2 1907.3 447.9C1906.0 446.7 1885.6 446.4 1786.9 446.0L1668.2 445.5L1665.6 443.1C1661.8 439.5 1662.7 425.2 1668.0 405.7C1669.1 401.8 1670.7 394.2 1671.6 389.0C1673.5 377.5 1675.6 373.7 1681.3 371.5C1687.4 369.2 2014.6 369.6 2017.4 371.9C2020.0 374.0 2018.9 377.7 2013.1 386.8C2005.0 399.3 2002.0 406.8 1999.9 419.3C1998.9 425.4 1997.2 433.9 1996.1 438.0C1995.0 442.1 1993.2 451.1 1992.1 458.0C1990.9 464.9 1989.2 473.5 1988.1 477.1C1987.1 480.7 1985.7 487.0 1985.0 491.1C1982.5 506.2 1983.1 505.6 1933.0 541.0C1923.4 547.8 1911.0 556.6 1905.5 560.5C1900.0 564.5 1887.6 573.2 1878.0 580.0C1868.4 586.8 1856.0 595.6 1850.5 599.5C1822.5 619.5 1797.6 637.2 1788.6 643.5C1783.1 647.4 1777.8 651.8 1776.7 653.2C1774.4 656.2 1775.0 660.4 1777.7 661.5C1778.7 661.9 1815.3 662.1 1859.2 662.0C1915.4 661.9 1940.0 662.2 1943.0 663.0C1948.5 664.5 1950.0 668.0 1950.0 679.9C1950.0 697.0 1953.1 707.2 1962.3 719.6C1969.8 729.8 1970.2 732.2 1965.0 735.0C1961.6 736.8 1629.2 736.3 1625.8 734.4ZM2002.2 734.5C1991.1 731.1 1974.1 717.0 1969.1 707.3C1961.9 693.0 1960.4 678.7 1964.4 661.7C1965.7 656.1 1967.3 647.7 1968.0 643.0C1968.6 638.3 1970.4 629.5 1972.1 623.3C1973.7 617.2 1975.5 608.2 1976.1 603.3C1976.7 598.5 1978.5 589.5 1980.0 583.5C1981.6 577.5 1983.4 568.7 1984.0 564.0C1984.6 559.3 1986.4 550.3 1988.0 544.0C1989.6 537.7 1991.4 528.7 1992.0 524.0C1992.6 519.3 1994.2 511.6 1995.5 506.9C1996.9 502.2 1998.9 492.6 2000.0 485.7C2001.1 478.7 2002.9 469.7 2004.0 465.8C2005.1 461.8 2006.6 454.0 2007.5 448.5C2015.1 399.5 2025.1 382.9 2052.2 373.9L2062.5 370.5L2208.0 370.5L2353.5 370.5L2360.5 372.9C2375.7 378.1 2387.1 387.2 2394.9 400.4C2402.5 413.2 2402.9 434.5 2396.1 461.8C2394.5 468.2 2392.6 477.3 2392.0 482.0C2391.4 486.7 2389.6 495.7 2388.0 502.0C2386.5 508.3 2384.4 518.5 2383.6 524.5C2382.7 530.5 2381.1 538.6 2380.0 542.5C2378.9 546.4 2377.1 555.3 2376.0 562.4C2374.9 569.4 2372.9 579.3 2371.5 584.4C2370.2 589.4 2368.6 597.5 2368.0 602.5C2367.4 607.5 2365.5 616.8 2363.9 623.4C2362.3 629.9 2360.5 638.9 2359.9 643.4C2359.4 647.8 2357.4 658.0 2355.5 666.0C2353.7 674.0 2351.7 683.8 2351.1 687.8C2348.4 705.9 2336.1 722.3 2318.8 730.6L2308.5 735.5L2157.5 735.7C2033.5 735.8 2005.7 735.6 2002.2 734.5ZM655.5 659.3C665.2 654.1 670.1 643.4 672.5 622.5C672.8 619.2 674.5 611.2 676.1 604.6C677.7 598.1 679.5 589.1 680.1 584.6C680.6 580.2 682.4 571.2 684.1 564.6C685.7 558.1 687.6 548.9 688.2 544.1C688.7 539.4 690.5 530.5 692.0 524.5C693.6 518.5 695.4 509.4 696.0 504.5C696.7 499.6 698.3 491.1 699.6 485.6C705.6 461.6 704.2 454.7 692.2 448.8L687.5 446.5L610.0 446.5C567.4 446.5 530.8 446.9 528.7 447.3C520.1 449.1 513.6 458.8 511.9 472.3C511.4 476.8 509.6 485.8 507.9 492.4C506.3 498.9 504.4 508.1 503.8 512.9C503.3 517.6 501.5 526.5 500.0 532.5C498.4 538.5 496.6 547.5 496.0 552.5C495.3 557.5 493.5 566.8 491.9 573.4C490.2 579.9 488.5 588.8 487.9 593.2C487.4 597.7 485.3 607.6 483.4 615.4C477.6 639.1 478.4 650.4 486.5 656.6C493.8 662.1 491.3 662.0 574.5 661.7C651.3 661.5 651.5 661.5 655.5 659.3ZM2243.3 660.9C2254.1 657.9 2260.2 646.1 2264.0 621.1C2265.1 613.8 2267.1 603.7 2268.5 598.6C2269.8 593.6 2271.4 585.5 2272.0 580.5C2272.6 575.5 2274.4 566.5 2276.0 560.5C2277.6 554.5 2279.4 545.5 2280.0 540.5C2280.6 535.5 2282.4 526.5 2284.0 520.5C2285.6 514.5 2287.4 505.5 2288.0 500.6C2288.6 495.8 2290.4 486.3 2292.1 479.6C2295.6 465.5 2295.4 461.2 2290.9 455.0C2284.4 446.0 2289.3 446.5 2200.5 446.5C2116.6 446.5 2118.2 446.4 2111.9 451.7C2107.5 455.5 2105.3 460.6 2103.6 471.2C2102.7 476.4 2100.9 484.9 2099.5 490.1C2098.1 495.3 2096.5 503.6 2095.9 508.5C2095.3 513.5 2093.5 522.5 2092.0 528.5C2090.4 534.5 2088.4 544.5 2087.6 550.5C2086.7 556.5 2084.9 565.5 2083.5 570.5C2082.1 575.5 2080.5 583.5 2079.9 588.5C2079.3 593.5 2077.6 602.7 2076.0 609.0C2067.5 643.4 2069.5 654.5 2085.5 660.7C2089.6 662.3 2237.7 662.5 2243.3 660.9ZM1593.7 550.4C1597.6 547.5 1598.9 544.4 1600.1 534.8C1600.6 530.2 1602.5 521.1 1604.1 514.6C1605.8 508.0 1607.6 498.8 1608.1 494.1C1608.7 489.4 1610.0 482.1 1611.1 477.8C1615.1 461.7 1612.4 453.2 1601.5 448.3C1596.8 446.2 1466.7 445.0 1454.3 446.9C1440.9 449.0 1436.7 457.1 1430.6 493.5C1429.8 498.4 1428.2 505.6 1427.2 509.5C1425.5 515.4 1424.0 524.0 1421.3 541.7C1421.0 543.5 1421.1 546.1 1421.4 547.6C1422.8 553.0 1421.4 553.0 1509.7 552.7C1590.3 552.5 1590.9 552.5 1593.7 550.4ZM557.4 206.6C551.9 204.2 551.9 204.0 552.1 135.4C552.2 92.7 551.9 71.6 551.2 69.8C549.2 64.9 545.7 64.0 528.7 64.0C506.1 64.0 504.0 62.7 504.0 48.0C504.0 38.9 505.8 34.6 510.0 33.1C516.1 31.0 639.7 31.6 644.0 33.8C649.1 36.3 650.2 39.1 649.5 48.0C648.3 63.0 647.9 63.3 625.0 64.0C606.7 64.5 604.1 65.1 601.8 69.3C600.8 71.0 600.5 85.6 600.5 136.0C600.5 206.7 600.7 204.0 594.5 206.6C589.8 208.5 561.8 208.5 557.4 206.6ZM917.4 206.6C911.9 204.2 912.0 205.3 912.0 119.8C912.0 32.8 911.8 35.3 918.0 33.1C922.3 31.7 1008.9 31.6 1014.1 33.0C1020.5 34.8 1021.5 36.9 1021.5 48.1C1021.5 63.5 1020.6 63.9 988.7 64.0C959.8 64.0 960.0 63.8 960.0 84.1C960.0 103.8 960.0 103.8 989.4 103.9C1015.4 104.0 1016.0 104.3 1016.0 120.1C1016.0 135.2 1014.6 136.0 985.8 136.0C959.7 136.0 960.6 135.3 960.2 154.0C959.6 176.3 959.2 176.0 992.0 176.0C1023.6 176.0 1024.0 176.2 1024.0 192.0C1024.0 208.9 1027.0 208.0 967.8 208.0C930.2 207.9 919.9 207.6 917.4 206.6ZM1285.1 207.1C1283.8 206.8 1281.8 205.2 1280.7 203.8C1278.2 200.4 1279.6 190.1 1283.5 183.4C1284.8 181.1 1286.8 176.2 1287.8 172.4C1288.9 168.5 1290.9 163.2 1292.3 160.4C1293.7 157.7 1295.3 153.4 1296.0 151.0C1296.6 148.5 1298.4 144.0 1300.0 141.0C1301.5 137.9 1303.3 132.9 1303.9 129.8C1304.4 126.6 1306.3 121.5 1307.9 118.3C1309.5 115.1 1311.4 110.2 1312.1 107.5C1312.8 104.8 1314.4 100.3 1315.8 97.5C1317.1 94.8 1319.1 89.6 1320.1 86.0C1321.1 82.3 1323.0 77.1 1324.3 74.4C1325.7 71.7 1327.3 67.1 1327.9 64.3C1328.5 61.4 1330.3 56.5 1332.0 53.4C1333.6 50.3 1335.2 46.2 1335.5 44.2C1337.4 32.4 1339.2 31.7 1367.1 32.2L1387.7 32.5L1391.3 35.3C1395.7 38.6 1398.2 43.3 1400.5 52.0C1401.4 55.5 1403.0 60.1 1404.1 62.2C1405.2 64.4 1406.9 69.3 1407.9 73.3C1408.9 77.3 1411.1 83.2 1412.7 86.5C1414.4 89.8 1416.0 94.3 1416.4 96.5C1416.8 98.7 1418.4 103.4 1420.0 107.0C1421.6 110.6 1423.6 116.4 1424.5 119.9C1425.4 123.5 1427.2 128.5 1428.5 131.1C1429.8 133.6 1431.4 137.9 1432.1 140.6C1432.8 143.3 1434.5 148.2 1436.0 151.6C1437.5 154.9 1439.3 160.1 1440.0 163.1C1440.7 166.1 1442.5 170.8 1444.1 173.6C1445.6 176.5 1447.6 181.6 1448.5 185.1C1449.4 188.5 1451.0 193.1 1452.1 195.2C1454.6 200.0 1454.5 203.2 1451.9 205.6C1449.1 208.1 1417.2 208.5 1412.6 206.1C1409.5 204.4 1406.1 197.6 1401.8 184.4C1398.3 173.6 1394.4 169.0 1388.7 169.0C1386.9 169.0 1375.8 168.8 1364.0 168.7C1345.0 168.5 1342.1 168.7 1339.8 170.2C1336.4 172.4 1330.6 183.2 1327.3 193.5C1324.3 202.5 1322.0 205.4 1316.4 206.9C1312.2 208.1 1289.0 208.2 1285.1 207.1ZM1723.0 206.7C1716.0 204.3 1715.9 203.5 1716.5 161.0C1716.9 140.4 1716.7 105.1 1716.2 82.5C1715.1 35.5 1715.1 35.5 1722.5 33.3C1727.6 31.8 1766.0 31.6 1771.2 33.0C1776.0 34.4 1779.0 38.4 1782.4 47.7C1783.8 51.7 1786.2 57.5 1787.8 60.7C1789.4 63.9 1791.5 69.0 1792.5 72.0C1793.5 75.0 1795.1 79.2 1796.2 81.3C1797.2 83.4 1799.4 88.5 1800.9 92.8C1802.5 97.0 1804.7 102.8 1805.8 105.5C1806.9 108.2 1808.5 113.2 1809.3 116.5C1811.0 123.3 1816.8 137.9 1818.9 140.3C1822.7 144.9 1828.2 137.9 1832.1 123.6C1833.2 119.7 1835.1 113.6 1836.5 110.0C1837.8 106.4 1839.9 100.1 1841.3 96.0C1842.6 91.9 1844.7 85.8 1845.8 82.5C1846.9 79.2 1848.7 73.8 1849.8 70.5C1850.9 67.2 1852.7 62.0 1853.8 59.0C1854.9 56.0 1856.3 50.4 1856.8 46.6C1858.0 38.7 1861.0 34.6 1866.9 33.0C1871.9 31.6 1911.9 31.7 1915.9 33.1C1922.2 35.3 1922.0 31.8 1922.0 120.2C1922.0 209.4 1922.4 203.7 1915.4 206.6C1910.8 208.5 1890.2 208.5 1885.5 206.6C1879.5 204.1 1879.6 204.6 1879.5 158.0C1879.4 116.0 1878.9 109.5 1876.0 109.5C1874.0 109.5 1867.3 121.0 1864.9 128.7C1863.7 132.5 1861.7 137.6 1860.4 140.1C1859.2 142.6 1857.4 147.5 1856.5 151.1C1855.6 154.6 1853.6 160.9 1852.0 165.0C1850.4 169.1 1848.2 175.2 1847.1 178.5C1837.1 208.7 1838.3 207.5 1819.5 207.5C1801.3 207.5 1798.4 204.9 1791.8 183.5C1790.3 178.6 1786.8 168.0 1784.0 160.0C1781.1 152.0 1777.8 142.1 1776.6 138.0C1772.0 123.2 1766.7 111.7 1763.7 110.0C1756.6 106.1 1755.9 113.5 1758.0 171.9C1759.1 202.4 1759.0 203.3 1753.0 206.2C1748.8 208.3 1728.7 208.6 1723.0 206.7ZM1380.6 134.7C1384.1 131.6 1384.0 126.5 1380.2 118.0C1378.6 114.4 1376.7 109.0 1376.0 106.0C1372.6 91.5 1364.2 82.8 1361.2 90.8C1356.0 104.9 1348.0 129.5 1348.0 131.2C1348.0 135.8 1351.6 137.0 1365.1 137.0C1377.0 137.0 1378.1 136.8 1380.6 134.7Z"/></svg>
-    <div class="etapa-tag" id="etapaTag"></div>
+    <svg viewBox="0 0 2432 768" role="img" aria-label="TEAM COLLAZO"><path fill="currentColor" fill-rule="evenodd" d="M64.3 734.6C54.2 731.4 42.2 721.0 35.5 709.5C29.7 699.7 29.9 677.0 36.0 653.1C37.6 646.6 39.6 636.6 40.5 630.9C41.3 625.2 43.1 616.5 44.5 611.5C45.9 606.6 47.5 598.7 48.1 594.0C48.7 589.3 50.5 580.2 52.1 573.6C53.8 567.1 55.5 558.1 56.1 553.6C56.6 549.2 58.4 540.3 60.0 533.8C61.7 527.4 63.5 518.7 64.0 514.3C64.6 510.0 66.6 500.0 68.5 492.0C70.3 484.0 72.1 474.8 72.5 471.5C72.9 468.2 74.4 460.3 76.0 454.0C77.6 447.7 79.6 437.6 80.5 431.6C85.3 399.2 97.6 382.2 122.5 373.9L132.5 370.5L276.0 370.5C410.2 370.5 419.8 370.6 422.2 372.2C427.4 375.6 426.8 378.3 417.5 394.5C412.4 403.4 410.1 410.0 408.4 421.3C407.5 426.9 405.5 436.5 404.0 442.6C402.4 448.7 400.6 457.7 399.9 462.6C397.8 479.1 392.9 484.0 378.5 484.0C365.6 484.0 363.0 481.4 363.3 468.4C363.5 457.3 361.0 452.3 353.2 448.7C348.5 446.5 348.3 446.5 270.0 446.5C181.5 446.5 185.8 446.1 179.6 454.3C176.5 458.3 169.7 484.0 168.0 498.0C167.4 502.7 165.6 511.4 164.0 517.5C162.4 523.5 160.6 532.5 160.0 537.5C159.4 542.5 157.6 551.7 156.0 558.0C154.4 564.3 152.6 573.5 151.9 578.5C151.3 583.5 149.5 592.5 147.9 598.5C146.4 604.5 144.6 613.3 144.1 618.0C143.5 622.7 142.3 630.0 141.5 634.2C139.5 644.6 141.1 650.1 147.5 655.8C154.8 662.3 152.7 662.1 235.6 661.8L310.7 661.5L315.6 658.5C322.3 654.3 326.7 647.6 327.5 640.2C329.0 626.2 331.8 624.0 348.0 624.0C365.9 624.0 367.7 626.3 363.7 643.2C355.1 678.3 357.3 699.9 371.4 720.5C376.5 728.0 377.0 730.8 373.9 733.6C371.2 736.1 72.1 737.0 64.3 734.6ZM412.6 734.9C402.0 732.4 383.3 717.5 378.2 707.3C371.5 694.1 369.6 678.6 372.9 664.5C374.0 660.1 375.4 652.7 376.0 648.0C376.6 643.3 378.5 634.2 380.1 627.6C381.7 621.1 383.5 612.1 384.1 607.6C384.7 603.2 386.4 594.3 388.0 588.0C389.6 581.7 391.6 571.8 392.5 566.0C393.3 560.2 395.1 551.5 396.5 546.5C397.9 541.5 399.5 533.5 400.1 528.5C400.6 523.5 402.5 514.4 404.1 508.2C405.7 502.0 407.5 493.2 408.1 488.7C408.7 484.2 410.5 475.5 412.1 469.4C413.7 463.4 415.5 454.6 416.1 449.9C416.9 442.8 421.1 423.6 425.1 408.5C426.8 401.9 435.8 389.2 442.8 383.4C449.4 378.0 461.0 373.1 472.2 371.0C477.8 369.9 754.6 369.6 759.9 370.6C763.7 371.4 767.6 375.1 768.3 378.9C769.1 382.7 766.8 398.2 763.7 410.5C762.3 416.0 760.6 424.3 760.0 429.0C759.3 433.7 757.5 442.5 755.9 448.7C754.4 454.8 752.6 463.8 751.9 468.7C751.3 473.5 749.5 482.8 748.0 489.3C746.4 495.7 744.6 504.7 743.9 509.3C743.3 513.8 741.5 522.8 739.9 529.3C738.4 535.8 736.6 544.8 736.0 549.3C735.3 553.8 733.5 562.8 732.0 569.3C730.4 575.8 728.6 584.8 728.0 589.3C727.4 593.8 725.6 602.7 724.0 609.0C722.4 615.3 720.6 624.3 720.0 629.0C719.4 633.7 717.6 642.7 716.0 649.0C714.4 655.3 712.6 664.3 712.0 669.0C711.4 673.7 710.0 680.9 708.8 685.0C707.7 689.1 705.5 699.7 704.0 708.5C700.8 727.1 699.3 731.2 694.8 734.0C691.5 736.0 690.2 736.0 554.0 735.9C475.1 735.8 414.8 735.4 412.6 734.9ZM716.6 733.9C713.2 731.2 713.2 727.2 716.5 714.5C717.8 709.3 719.4 701.1 720.0 696.2C720.6 691.4 722.4 682.1 724.0 675.5C725.7 668.9 727.5 659.9 728.0 655.5C728.6 651.1 730.4 642.3 732.0 636.0C733.6 629.7 735.4 620.7 736.0 616.0C736.6 611.3 738.2 603.2 739.5 598.0C740.8 592.7 742.8 582.8 743.9 575.9C745.0 569.0 747.1 559.1 748.5 553.9C749.9 548.7 751.5 540.5 752.1 535.5C752.7 530.5 754.5 521.5 756.0 515.5C757.6 509.4 759.4 500.7 760.0 496.0C760.6 491.3 762.5 482.2 764.1 475.6C765.7 469.1 767.5 460.1 768.1 455.6C768.7 451.2 770.2 443.2 771.5 438.0C772.8 432.7 774.8 422.8 776.0 416.0C778.5 400.5 784.2 377.8 786.4 374.4C789.3 370.1 791.1 370.0 841.0 370.0L889.0 370.0L892.2 372.9C896.5 376.7 896.4 384.5 892.1 401.0C890.5 407.3 888.6 416.6 888.0 421.5C887.4 426.4 885.6 435.4 884.0 441.5C882.4 447.6 880.6 456.6 880.0 461.5C879.3 466.4 877.5 475.7 875.9 482.1C874.3 488.5 872.4 498.4 871.5 504.1C870.7 509.8 868.9 518.7 867.5 523.9C866.2 529.0 864.5 537.1 863.9 541.9C863.3 546.6 861.5 555.8 859.9 562.3C858.3 568.8 856.5 577.8 855.9 582.3C855.3 586.8 853.5 595.8 851.9 602.4C850.2 608.9 848.5 617.9 848.0 622.4C847.4 626.8 845.8 635.3 844.3 641.2C841.2 654.1 841.6 657.5 847.0 660.2C850.2 661.9 855.8 662.0 919.2 662.0C960.4 662.0 988.9 662.4 990.4 663.0C995.1 664.7 996.5 668.4 995.1 674.9C994.4 678.0 993.0 685.7 992.0 692.0C990.4 701.9 987.7 714.1 983.9 728.3C981.7 736.6 993.3 736.0 847.9 736.0C719.3 736.0 719.3 736.0 716.6 733.9ZM1003.3 734.8C998.1 732.3 998.1 723.1 1003.5 701.9C1004.9 696.6 1006.7 687.3 1007.5 681.4C1008.4 675.4 1010.4 665.3 1012.0 659.0C1013.6 652.7 1015.4 643.7 1016.0 639.0C1016.6 634.3 1018.4 625.2 1020.1 618.7C1021.7 612.2 1023.5 603.2 1024.1 598.7C1024.6 594.2 1026.4 585.3 1028.1 579.0C1029.7 572.7 1031.5 563.7 1032.1 559.0C1032.6 554.3 1034.4 545.3 1036.0 539.0C1037.6 532.7 1039.4 523.7 1040.0 519.0C1040.6 514.3 1042.5 505.2 1044.1 498.6C1045.7 492.1 1047.5 483.1 1048.1 478.6C1048.7 474.2 1050.5 465.2 1052.1 458.6C1053.7 452.1 1055.5 443.1 1056.1 438.6C1056.6 434.2 1058.4 425.6 1060.0 419.5C1061.6 413.4 1063.2 406.2 1063.5 403.5C1066.0 383.4 1068.5 376.6 1074.9 372.3L1078.3 370.0L1125.4 370.0C1168.2 370.0 1172.8 370.2 1176.0 371.8C1181.1 374.3 1181.8 378.1 1179.2 387.8C1178.0 392.0 1176.6 399.6 1176.0 404.5C1175.4 409.4 1173.6 418.4 1172.0 424.5C1170.4 430.6 1168.6 439.6 1168.0 444.5C1167.3 449.4 1165.5 458.7 1164.0 465.0C1162.4 471.3 1160.6 480.3 1160.0 485.0C1159.3 489.7 1157.5 498.7 1155.9 505.0C1154.3 511.3 1152.5 520.5 1151.9 525.5C1151.3 530.5 1149.5 539.5 1148.0 545.5C1146.4 551.5 1144.6 560.5 1144.0 565.5C1143.3 570.5 1141.5 579.5 1140.0 585.5C1138.4 591.5 1136.6 600.5 1136.0 605.5C1135.4 610.5 1133.5 619.9 1131.8 626.5C1127.5 644.0 1127.0 654.7 1130.3 658.5L1132.8 661.5L1204.0 662.0L1275.2 662.5L1277.7 665.5C1281.0 669.3 1280.6 678.1 1276.2 695.5C1274.5 702.1 1272.6 711.3 1272.0 716.0C1270.4 727.6 1268.0 732.7 1263.6 734.5C1259.2 736.4 1007.1 736.6 1003.3 734.8ZM1287.3 734.8C1283.2 732.8 1282.6 729.1 1284.9 719.8C1286.0 715.3 1287.4 707.7 1288.0 703.0C1288.6 698.3 1290.4 689.3 1292.0 683.0C1293.5 676.7 1295.3 667.5 1296.0 662.5C1296.6 657.5 1298.4 648.5 1300.0 642.5C1301.6 636.5 1303.4 627.5 1304.0 622.5C1304.6 617.5 1306.4 608.5 1308.0 602.5C1309.6 596.5 1311.4 587.5 1312.0 582.5C1312.6 577.5 1314.4 568.5 1316.0 562.5C1317.6 556.5 1319.4 547.5 1320.0 542.5C1320.7 537.5 1322.5 528.4 1324.1 522.1C1325.7 515.8 1327.5 506.8 1328.1 502.1C1328.7 497.4 1330.4 488.6 1332.0 482.5C1333.6 476.4 1335.4 467.4 1336.0 462.5C1336.6 457.6 1338.4 448.6 1340.0 442.5C1341.6 436.4 1343.4 427.8 1344.0 423.2C1347.3 398.6 1360.7 382.0 1383.4 374.3L1394.5 370.5L1524.3 370.5L1654.2 370.5L1656.6 373.3C1659.2 376.3 1659.6 380.3 1658.0 386.0C1657.5 387.9 1656.5 393.3 1655.9 398.0C1655.3 402.7 1653.6 411.4 1652.0 417.5C1647.4 435.2 1645.8 450.8 1648.3 454.1C1651.3 458.0 1653.9 458.4 1680.0 458.8C1708.5 459.3 1710.3 459.7 1711.9 465.5C1713.1 470.0 1711.7 481.3 1708.0 496.0C1706.4 502.3 1704.6 511.3 1704.0 516.0C1703.4 520.7 1701.6 529.7 1700.0 536.0C1698.4 542.3 1696.4 552.5 1695.6 558.5C1694.8 564.5 1692.6 574.8 1690.7 581.3C1686.8 594.7 1685.7 596.2 1674.0 604.4C1669.9 607.3 1663.3 611.9 1659.5 614.7C1655.7 617.4 1643.3 626.3 1632.0 634.3C1620.7 642.3 1610.8 649.9 1610.0 651.2C1608.8 653.1 1608.4 660.0 1608.0 691.5C1607.5 732.2 1607.4 732.6 1602.3 734.9C1600.9 735.5 1593.2 736.0 1583.9 736.0C1559.7 736.0 1558.6 734.8 1563.9 714.9C1565.5 708.6 1567.4 699.5 1568.0 694.5C1568.6 689.5 1570.4 680.8 1572.0 675.0C1573.6 669.2 1575.4 660.9 1575.9 656.5C1576.4 652.1 1577.4 646.4 1577.9 643.8C1579.2 638.1 1577.9 633.8 1574.3 631.9C1569.8 629.5 1410.4 629.9 1406.7 632.3C1402.4 635.1 1401.1 638.1 1399.9 647.1C1399.4 651.7 1397.6 660.5 1395.9 666.6C1394.3 672.8 1392.5 681.5 1392.0 686.1C1391.4 690.7 1389.4 700.8 1387.6 708.5C1385.7 716.2 1383.9 724.2 1383.5 726.2C1383.2 728.3 1381.8 731.2 1380.5 732.7L1378.2 735.5L1333.8 735.7C1304.0 735.8 1288.8 735.5 1287.3 734.8ZM1625.8 734.4C1624.3 733.6 1622.6 732.1 1622.0 731.1C1620.7 728.6 1620.6 665.3 1621.9 661.9C1624.1 655.9 1628.2 652.7 1669.5 623.5C1677.2 618.1 1689.6 609.3 1697.0 604.0C1704.4 598.7 1716.8 589.9 1724.5 584.5C1750.5 566.3 1766.4 555.0 1777.0 547.5C1782.8 543.4 1795.8 534.2 1806.0 527.0C1816.2 519.8 1828.5 511.1 1833.5 507.5C1842.6 500.9 1859.2 489.2 1880.0 474.6C1886.3 470.1 1894.0 465.0 1897.0 463.1C1907.7 456.6 1911.4 451.2 1907.3 447.9C1906.0 446.7 1885.6 446.4 1786.9 446.0L1668.2 445.5L1665.6 443.1C1661.8 439.5 1662.7 425.2 1668.0 405.7C1669.1 401.8 1670.7 394.2 1671.6 389.0C1673.5 377.5 1675.6 373.7 1681.3 371.5C1687.4 369.2 2014.6 369.6 2017.4 371.9C2020.0 374.0 2018.9 377.7 2013.1 386.8C2005.0 399.3 2002.0 406.8 1999.9 419.3C1998.9 425.4 1997.2 433.9 1996.1 438.0C1995.0 442.1 1993.2 451.1 1992.1 458.0C1990.9 464.9 1989.2 473.5 1988.1 477.1C1987.1 480.7 1985.7 487.0 1985.0 491.1C1982.5 506.2 1983.1 505.6 1933.0 541.0C1923.4 547.8 1911.0 556.6 1905.5 560.5C1900.0 564.5 1887.6 573.2 1878.0 580.0C1868.4 586.8 1856.0 595.6 1850.5 599.5C1822.5 619.5 1797.6 637.2 1788.6 643.5C1783.1 647.4 1777.8 651.8 1776.7 653.2C1774.4 656.2 1775.0 660.4 1777.7 661.5C1778.7 661.9 1815.3 662.1 1859.2 662.0C1915.4 661.9 1940.0 662.2 1943.0 663.0C1948.5 664.5 1950.0 668.0 1950.0 679.9C1950.0 697.0 1953.1 707.2 1962.3 719.6C1969.8 729.8 1970.2 732.2 1965.0 735.0C1961.6 736.8 1629.2 736.3 1625.8 734.4ZM2002.2 734.5C1991.1 731.1 1974.1 717.0 1969.1 707.3C1961.9 693.0 1960.4 678.7 1964.4 661.7C1965.7 656.1 1967.3 647.7 1968.0 643.0C1968.6 638.3 1970.4 629.5 1972.1 623.3C1973.7 617.2 1975.5 608.2 1976.1 603.3C1976.7 598.5 1978.5 589.5 1980.0 583.5C1981.6 577.5 1983.4 568.7 1984.0 564.0C1984.6 559.3 1986.4 550.3 1988.0 544.0C1989.6 537.7 1991.4 528.7 1992.0 524.0C1992.6 519.3 1994.2 511.6 1995.5 506.9C1996.9 502.2 1998.9 492.6 2000.0 485.7C2001.1 478.7 2002.9 469.7 2004.0 465.8C2005.1 461.8 2006.6 454.0 2007.5 448.5C2015.1 399.5 2025.1 382.9 2052.2 373.9L2062.5 370.5L2208.0 370.5L2353.5 370.5L2360.5 372.9C2375.7 378.1 2387.1 387.2 2394.9 400.4C2402.5 413.2 2402.9 434.5 2396.1 461.8C2394.5 468.2 2392.6 477.3 2392.0 482.0C2391.4 486.7 2389.6 495.7 2388.0 502.0C2386.5 508.3 2384.4 518.5 2383.6 524.5C2382.7 530.5 2381.1 538.6 2380.0 542.5C2378.9 546.4 2377.1 555.3 2376.0 562.4C2374.9 569.4 2372.9 579.3 2371.5 584.4C2370.2 589.4 2368.6 597.5 2368.0 602.5C2367.4 607.5 2365.5 616.8 2363.9 623.4C2362.3 629.9 2360.5 638.9 2359.9 643.4C2359.4 647.8 2357.4 658.0 2355.5 666.0C2353.7 674.0 2351.7 683.8 2351.1 687.8C2348.4 705.9 2336.1 722.3 2318.8 730.6L2308.5 735.5L2157.5 735.7C2033.5 735.8 2005.7 735.6 2002.2 734.5ZM655.5 659.3C665.2 654.1 670.1 643.4 672.5 622.5C672.8 619.2 674.5 611.2 676.1 604.6C677.7 598.1 679.5 589.1 680.1 584.6C680.6 580.2 682.4 571.2 684.1 564.6C685.7 558.1 687.6 548.9 688.2 544.1C688.7 539.4 690.5 530.5 692.0 524.5C693.6 518.5 695.4 509.4 696.0 504.5C696.7 499.6 698.3 491.1 699.6 485.6C705.6 461.6 704.2 454.7 692.2 448.8L687.5 446.5L610.0 446.5C567.4 446.5 530.8 446.9 528.7 447.3C520.1 449.1 513.6 458.8 511.9 472.3C511.4 476.8 509.6 485.8 507.9 492.4C506.3 498.9 504.4 508.1 503.8 512.9C503.3 517.6 501.5 526.5 500.0 532.5C498.4 538.5 496.6 547.5 496.0 552.5C495.3 557.5 493.5 566.8 491.9 573.4C490.2 579.9 488.5 588.8 487.9 593.2C487.4 597.7 485.3 607.6 483.4 615.4C477.6 639.1 478.4 650.4 486.5 656.6C493.8 662.1 491.3 662.0 574.5 661.7C651.3 661.5 651.5 661.5 655.5 659.3ZM2243.3 660.9C2254.1 657.9 2260.2 646.1 2264.0 621.1C2265.1 613.8 2267.1 603.7 2268.5 598.6C2269.8 593.6 2271.4 585.5 2272.0 580.5C2272.6 575.5 2274.4 566.5 2276.0 560.5C2277.6 554.5 2279.4 545.5 2280.0 540.5C2280.6 535.5 2282.4 526.5 2284.0 520.5C2285.6 514.5 2287.4 505.5 2288.0 500.6C2288.6 495.8 2290.4 486.3 2292.1 479.6C2295.6 465.5 2295.4 461.2 2290.9 455.0C2284.4 446.0 2289.3 446.5 2200.5 446.5C2116.6 446.5 2118.2 446.4 2111.9 451.7C2107.5 455.5 2105.3 460.6 2103.6 471.2C2102.7 476.4 2100.9 484.9 2099.5 490.1C2098.1 495.3 2096.5 503.6 2095.9 508.5C2095.3 513.5 2093.5 522.5 2092.0 528.5C2090.4 534.5 2088.4 544.5 2087.6 550.5C2086.7 556.5 2084.9 565.5 2083.5 570.5C2082.1 575.5 2080.5 583.5 2079.9 588.5C2079.3 593.5 2077.6 602.7 2076.0 609.0C2067.5 643.4 2069.5 654.5 2085.5 660.7C2089.6 662.3 2237.7 662.5 2243.3 660.9ZM1593.7 550.4C1597.6 547.5 1598.9 544.4 1600.1 534.8C1600.6 530.2 1602.5 521.1 1604.1 514.6C1605.8 508.0 1607.6 498.8 1608.1 494.1C1608.7 489.4 1610.0 482.1 1611.1 477.8C1615.1 461.7 1612.4 453.2 1601.5 448.3C1596.8 446.2 1466.7 445.0 1454.3 446.9C1440.9 449.0 1436.7 457.1 1430.6 493.5C1429.8 498.4 1428.2 505.6 1427.2 509.5C1425.5 515.4 1424.0 524.0 1421.3 541.7C1421.0 543.5 1421.1 546.1 1421.4 547.6C1422.8 553.0 1421.4 553.0 1509.7 552.7C1590.3 552.5 1590.9 552.5 1593.7 550.4ZM557.4 206.6C551.9 204.2 551.9 204.0 552.1 135.4C552.2 92.7 551.9 71.6 551.2 69.8C549.2 64.9 545.7 64.0 528.7 64.0C506.1 64.0 504.0 62.7 504.0 48.0C504.0 38.9 505.8 34.6 510.0 33.1C516.1 31.0 639.7 31.6 644.0 33.8C649.1 36.3 650.2 39.1 649.5 48.0C648.3 63.0 647.9 63.3 625.0 64.0C606.7 64.5 604.1 65.1 601.8 69.3C600.8 71.0 600.5 85.6 600.5 136.0C600.5 206.7 600.7 204.0 594.5 206.6C589.8 208.5 561.8 208.5 557.4 206.6ZM917.4 206.6C911.9 204.2 912.0 205.3 912.0 119.8C912.0 32.8 911.8 35.3 918.0 33.1C922.3 31.7 1008.9 31.6 1014.1 33.0C1020.5 34.8 1021.5 36.9 1021.5 48.1C1021.5 63.5 1020.6 63.9 988.7 64.0C959.8 64.0 960.0 63.8 960.0 84.1C960.0 103.8 960.0 103.8 989.4 103.9C1015.4 104.0 1016.0 104.3 1016.0 120.1C1016.0 135.2 1014.6 136.0 985.8 136.0C959.7 136.0 960.6 135.3 960.2 154.0C959.6 176.3 959.2 176.0 992.0 176.0C1023.6 176.0 1024.0 176.2 1024.0 192.0C1024.0 208.9 1027.0 208.0 967.8 208.0C930.2 207.9 919.9 207.6 917.4 206.6ZM1285.1 207.1C1283.8 206.8 1281.8 205.2 1280.7 203.8C1278.2 200.4 1279.6 190.1 1283.5 183.4C1284.8 181.1 1286.8 176.2 1287.8 172.4C1288.9 168.5 1290.9 163.2 1292.3 160.4C1293.7 157.7 1295.3 153.4 1296.0 151.0C1296.6 148.5 1298.4 144.0 1300.0 141.0C1301.5 137.9 1303.3 132.9 1303.9 129.8C1304.4 126.6 1306.3 121.5 1307.9 118.3C1309.5 115.1 1311.4 110.2 1312.1 107.5C1312.8 104.8 1314.4 100.3 1315.8 97.5C1317.1 94.8 1319.1 89.6 1320.1 86.0C1321.1 82.3 1323.0 77.1 1324.3 74.4C1325.7 71.7 1327.3 67.1 1327.9 64.3C1328.5 61.4 1330.3 56.5 1332.0 53.4C1333.6 50.3 1335.2 46.2 1335.5 44.2C1337.4 32.4 1339.2 31.7 1367.1 32.2L1387.7 32.5L1391.3 35.3C1395.7 38.6 1398.2 43.3 1400.5 52.0C1401.4 55.5 1403.0 60.1 1404.1 62.2C1405.2 64.4 1406.9 69.3 1407.9 73.3C1408.9 77.3 1411.1 83.2 1412.7 86.5C1414.4 89.8 1416.0 94.3 1416.4 96.5C1416.8 98.7 1418.4 103.4 1420.0 107.0C1421.6 110.6 1423.6 116.4 1424.5 119.9C1425.4 123.5 1427.2 128.5 1428.5 131.1C1429.8 133.6 1431.4 137.9 1432.1 140.6C1432.8 143.3 1434.5 148.2 1436.0 151.6C1437.5 154.9 1439.3 160.1 1440.0 163.1C1440.7 166.1 1442.5 170.8 1444.1 173.6C1445.6 176.5 1447.6 181.6 1448.5 185.1C1449.4 188.5 1451.0 193.1 1452.1 195.2C1454.6 200.0 1454.5 203.2 1451.9 205.6C1449.1 208.1 1417.2 208.5 1412.6 206.1C1409.5 204.4 1406.1 197.6 1401.8 184.4C1398.3 173.6 1394.4 169.0 1388.7 169.0C1386.9 169.0 1375.8 168.8 1364.0 168.7C1345.0 168.5 1342.1 168.7 1339.8 170.2C1336.4 172.4 1330.6 183.2 1327.3 193.5C1324.3 202.5 1322.0 205.4 1316.4 206.9C1312.2 208.1 1289.0 208.2 1285.1 207.1ZM1723.0 206.7C1716.0 204.3 1715.9 203.5 1716.5 161.0C1716.9 140.4 1716.7 105.1 1716.2 82.5C1715.1 35.5 1715.1 35.5 1722.5 33.3C1727.6 31.8 1766.0 31.6 1771.2 33.0C1776.0 34.4 1779.0 38.4 1782.4 47.7C1783.8 51.7 1786.2 57.5 1787.8 60.7C1789.4 63.9 1791.5 69.0 1792.5 72.0C1793.5 75.0 1795.1 79.2 1796.2 81.3C1797.2 83.4 1799.4 88.5 1800.9 92.8C1802.5 97.0 1804.7 102.8 1805.8 105.5C1806.9 108.2 1808.5 113.2 1809.3 116.5C1811.0 123.3 1816.8 137.9 1818.9 140.3C1822.7 144.9 1828.2 137.9 1832.1 123.6C1833.2 119.7 1835.1 113.6 1836.5 110.0C1837.8 106.4 1839.9 100.1 1841.3 96.0C1842.6 91.9 1844.7 85.8 1845.8 82.5C1846.9 79.2 1848.7 73.8 1849.8 70.5C1850.9 67.2 1852.7 62.0 1853.8 59.0C1854.9 56.0 1856.3 50.4 1856.8 46.6C1858.0 38.7 1861.0 34.6 1866.9 33.0C1871.9 31.6 1911.9 31.7 1915.9 33.1C1922.2 35.3 1922.0 31.8 1922.0 120.2C1922.0 209.4 1922.4 203.7 1915.4 206.6C1910.8 208.5 1890.2 208.5 1885.5 206.6C1879.5 204.1 1879.6 204.6 1879.5 158.0C1879.4 116.0 1878.9 109.5 1876.0 109.5C1874.0 109.5 1867.3 121.0 1864.9 128.7C1863.7 132.5 1861.7 137.6 1860.4 140.1C1859.2 142.6 1857.4 147.5 1856.5 151.1C1855.6 154.6 1853.6 160.9 1852.0 165.0C1850.4 169.1 1848.2 175.2 1847.1 178.5C1837.1 208.7 1838.3 207.5 1819.5 207.5C1801.3 207.5 1798.4 204.9 1791.8 183.5C1790.3 178.6 1786.8 168.0 1784.0 160.0C1781.1 152.0 1777.8 142.1 1776.6 138.0C1772.0 123.2 1766.7 111.7 1763.7 110.0C1756.6 106.1 1755.9 113.5 1758.0 171.9C1759.1 202.4 1759.0 203.3 1753.0 206.2C1748.8 208.3 1728.7 208.6 1723.0 206.7ZM1380.6 134.7C1384.1 131.6 1384.0 126.5 1380.2 118.0C1378.6 114.4 1376.7 109.0 1376.0 106.0C1372.6 91.5 1364.2 82.8 1361.2 90.8C1356.0 104.9 1348.0 129.5 1348.0 131.2C1348.0 135.8 1351.6 137.0 1365.1 137.0C1377.0 137.0 1378.1 136.8 1380.6 134.7Z"/></svg>
   </header>
-  <div class="progresso" id="progresso"></div>
+  <div class="barra"><i id="barra" style="width:0"></i></div>
   <main id="tela"></main>
 </div>
 <footer id="rodape"></footer>
 
 <!-- Formulário oculto: permite que o Netlify Forms salve as respostas (painel do Netlify > Forms) -->
 <form name="diagnostico" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="bot-field"><input name="nome"><input name="whatsapp"><input name="idade"><input name="instagram">
-  <input name="profissao"><input name="experiencia"><input name="academia"><input name="objetivo"><input name="situacao">
+  <input name="bot-field"><input name="objetivo"><input name="experiencia"><input name="nome"><input name="whatsapp">
+  <input name="idade"><input name="instagram"><input name="profissao"><input name="academia"><input name="situacao">
   <textarea name="seis_meses"></textarea><input name="gasto_atual"><input name="comprometimento"><input name="investimento">
   <textarea name="por_que_escolheu"></textarea><input name="perfil"><input name="pontuacao"><input name="origem">
 </form>
 
 <script>
 /* =====================================================================
-   CONFIGURAÇÕES — troque pelos seus dados
+   CONFIGURAÇÕES
    ===================================================================== */
 const CONFIG = {
   marca: "TEAM COLLAZO",
   falarCom: "a TEAM COLLAZO",          // usado em "Fale direto com ..."
-  whatsapp: "5513996378584",          // DDI + DDD + número, só dígitos (ex: 5511912345678)
+  whatsapp: "5513996378584",          // DDI + DDD + número, só dígitos
+  tema: "claro",                      // "claro" ou "escuro"
   planos: {
-    premium:   { nome: "Consultoria Premium",
+    premium:   { nome: "Consultoria <em>Premium</em>",
                  texto: "Você está pronto(a) para mudar de verdade e entende o valor de um acompanhamento sério. Seu perfil é o ideal para o acompanhamento completo, com ajustes frequentes e suporte próximo.",
                  itens: ["Treino 100% individualizado para a sua estrutura", "Ajustes conforme a sua evolução", "Suporte direto pelo WhatsApp"] },
-    essencial: { nome: "Consultoria Essencial",
+    essencial: { nome: "Consultoria <em>Essencial</em>",
                  texto: "Você quer evoluir e está disposto(a) a começar. O acompanhamento Essencial te dá a direção certa para sair do lugar com constância e pode evoluir junto com você.",
                  itens: ["Treino montado para a sua rotina", "Direção clara do que fazer", "Acompanhamento da sua evolução"] }
   },
   recebido: {
-    titulo: "Formulário recebido",
+    titulo: "Formulário <em>recebido</em>",
     texto: "Obrigado por preencher com atenção. Suas respostas serão avaliadas com cuidado e, caso você seja selecionado(a), entraremos em contato pelo WhatsApp informado."
   }
 };
 
 /* =====================================================================
-   ETAPAS — edite textos, opções ou a ordem à vontade
-   "pts" = pontos que cada opção soma no cálculo do perfil
+   PERGUNTAS — edite textos, opções ou a ordem à vontade.
+   <em>palavra</em> no título = destaque em itálico vermelho.
+   "pts" = pontos que cada opção soma no cálculo do perfil.
    ===================================================================== */
 const ETAPAS = [
-  { id:"objetivo", secao:"Para começar", tipo:"choice", obrig:true, titulo:"O que você <span class='v'>busca</span> hoje no acompanhamento?", sub:"Escolha o que mais pesa para você agora.",
-    opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho e força"], frase:["emagrecer","ganhar massa","definir o corpo","ter mais saúde e disposição","ganhar desempenho e força"] },
-  { id:"nome", secao:"Primeiro contato", tipo:"text", obrig:true, auto:"name", titulo:"Vamos montar o seu plano para <span class='v'>{objetivo}</span>. Qual é o seu nome?", sub:"Nome e sobrenome.", ph:"Seu nome completo" },
-  { id:"whatsapp", secao:"Primeiro contato", tipo:"tel", obrig:true, auto:"tel", titulo:"Qual é o seu <span class='v'>WhatsApp</span>?", sub:"É por lá que vamos falar com você.", ph:"(11) 91234-5678" },
-  { id:"idade", secao:"Primeiro contato", tipo:"number", obrig:true, titulo:"Qual é a sua <span class='v'>idade</span>?", sub:"Isso nos ajuda a entender melhor a sua fase.", ph:"Ex: 27" },
-  { id:"instagram", secao:"Primeiro contato", tipo:"text", obrig:false, titulo:"Qual é o seu <span class='v'>Instagram</span>?", sub:"Seu @ para a gente te conhecer melhor. (Opcional)", ph:"@seuinstagram" },
-  { id:"profissao", secao:"Sua rotina", tipo:"text", obrig:true, titulo:"Qual é a sua <span class='v'>profissão</span>?", sub:"Assim entendemos melhor o seu dia a dia.", ph:"Ex: advogada, motorista, estudante" },
-  { id:"experiencia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Você já treina <span class='v'>musculação</span>?", sub:"Se sim, há quanto tempo?",
+  { id:"objetivo", secao:"Para começar", tipo:"choice", obrig:true, titulo:"O que você <em>busca</em> hoje no acompanhamento?", sub:"Escolha o que mais pesa para você agora.",
+    opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho e força"],
+    frase:["emagrecer","ganhar massa","definir o corpo","ter mais saúde e disposição","ganhar desempenho e força"] },
+  { id:"experiencia", secao:"Para começar", tipo:"choice", obrig:true, titulo:"Há quanto tempo você <em>treina</em> musculação?", sub:"Sem julgamentos, é só para entender o seu ponto de partida.",
     opcoes:["Não treino ainda","Treino há menos de 6 meses","Treino entre 6 meses e 1 ano","Treino há mais de 1 ano","Já treinei, mas estou parado(a)"] },
-  { id:"academia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Onde você <span class='v'>treina</span> hoje?", sub:"Isso ajuda a entender a sua estrutura e os equipamentos disponíveis.",
+  { id:"nome", secao:"Primeiro contato", tipo:"text", obrig:true, auto:"name", titulo:"Vamos montar o seu plano para <em>{objetivo}</em>. Qual é o seu nome?", sub:"Nome e sobrenome.", ph:"Seu nome completo" },
+  { id:"whatsapp", secao:"Primeiro contato", tipo:"tel", obrig:true, auto:"tel", titulo:"Qual é o seu <em>WhatsApp</em>?", sub:"É por lá que vamos falar com você.", ph:"(11) 91234-5678" },
+  { id:"idade", secao:"Primeiro contato", tipo:"number", obrig:true, titulo:"Qual é a sua <em>idade</em>?", sub:"Isso nos ajuda a entender melhor a sua fase.", ph:"Ex: 27" },
+  { id:"instagram", secao:"Primeiro contato", tipo:"text", obrig:false, titulo:"Qual é o seu <em>Instagram</em>?", sub:"Seu @ para a gente te conhecer melhor. (Opcional)", ph:"@seuinstagram" },
+  { id:"profissao", secao:"Sua rotina", tipo:"text", obrig:true, titulo:"Qual é a sua <em>profissão</em>?", sub:"Assim entendemos melhor o seu dia a dia.", ph:"Ex: advogada, motorista, estudante" },
+  { id:"academia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Onde você <em>treina</em> hoje?", sub:"Isso ajuda a entender a sua estrutura e os equipamentos disponíveis.",
     opcoes:["Academia de condomínio","Academia de bairro","Academia de rede","Academia premium","Estúdio / boutique","Treino em casa"], pts:[0,0,0,1,1,0] },
-  { id:"situacao", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"O que mais <span class='v'>acontece</span> com você hoje?", sub:"Escolha a que mais se encaixa na sua realidade.",
+  { id:"situacao", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"O que mais <em>acontece</em> com você hoje?", sub:"Escolha a que mais se encaixa na sua realidade.",
     opcoes:["Começo a treinar e fazer dieta, mas não consigo manter","Treino com frequência, mas não vejo evolução","Sinto que poderia estar muito melhor pelo tempo que já treino","Minha rotina me impede de ter constância","Não sei o que estou fazendo errado e quero resolver de vez"] },
-  { id:"seis_meses", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Como você quer estar daqui a <span class='v'>6 meses</span>?", sub:"<em>Não é só sobre o físico.</em> Como você quer que sua rotina e seus hábitos estejam?", ph:"Descreva com suas palavras" },
-  { id:"gasto_atual", secao:"Investimento", tipo:"choice", obrig:true, titulo:"Quanto você <span class='v'>investe</span> hoje por mês?", sub:"Somando academia, alimentação e suplementos. Uma média aproximada já ajuda.",
+  { id:"seis_meses", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Como você quer estar daqui a <em>6 meses</em>?", sub:"<em>Não é só sobre o físico.</em> Como você quer que sua rotina e seus hábitos estejam?", ph:"Descreva com suas palavras" },
+  { id:"gasto_atual", secao:"Investimento", tipo:"choice", obrig:true, titulo:"Quanto você <em>investe</em> hoje por mês?", sub:"Somando academia, alimentação e suplementos. Uma média aproximada já ajuda.",
     opcoes:["Menos de R$200","Entre R$200 e R$400","Entre R$400 e R$600","Entre R$600 e R$900","Mais de R$900"], pts:[0,1,1,2,2] },
-  { id:"comprometimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Qual será o seu nível de <span class='v'>compromisso</span>?", sub:"Esta resposta <em>não define</em> se você será aceito(a) ou não.",
+  { id:"comprometimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Qual será o seu nível de <em>compromisso</em>?", sub:"Esta resposta <em>não define</em> se você será aceito(a) ou não.",
     opcoes:["Quero melhorar, mas sem mudar demais meus hábitos","Estou disposto(a) a me comprometer 100% e mudar de vida","Não quero abrir mão de nada do que faço hoje"], pts:[1,3,-10],
-    nota:"<strong>IMPORTANTE:</strong> muita gente subestima essa resposta por insegurança e acaba entrando em formatos que não entregam o que realmente precisa. Seja honesto(a) com você." },
-  { id:"investimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Quanto você investiria na <span class='v'>consultoria</span>?", sub:"Faixa mensal para um acompanhamento sério e contínuo.",
+    nota:"<strong>Importante:</strong> muita gente subestima essa resposta por insegurança e acaba entrando em formatos que não entregam o que realmente precisa. Seja honesto(a) com você." },
+  { id:"investimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Quanto você investiria na <em>consultoria</em>?", sub:"Faixa mensal para um acompanhamento sério e contínuo.",
     opcoes:["Até R$150 por mês","Entre R$150 e R$250 por mês","Entre R$250 e R$400 por mês","Acima de R$400 por mês"], pts:[0,1,2,3] },
-  { id:"por_que_escolheu", secao:"Última etapa", tipo:"textarea", obrig:true, titulo:"Por que a <span class='v'>TEAM COLLAZO</span>?", sub:"O que te fez escolher a gente para esse momento? <em>Se veio por indicação</em>, conte quem indicou.", ph:"Conte com suas palavras" }
+  { id:"por_que_escolheu", secao:"Última etapa", tipo:"textarea", obrig:true, titulo:"Por que a <em>TEAM COLLAZO</em>?", sub:"O que te fez escolher a gente para esse momento? <em>Se veio por indicação</em>, conte quem indicou.", ph:"Conte com suas palavras" }
 ];
 
 /* Regras do perfil final (pontuação = soma dos "pts")
@@ -222,41 +198,38 @@ const ETAPAS = [
 const NOTA_PREMIUM = 6, NOTA_QUALIFICADO = 3;
 
 /* ===================================================================== */
+document.documentElement.dataset.tema = CONFIG.tema;
+if(CONFIG.tema === "escuro") document.querySelector('meta[name="theme-color"]').content = "#0D0D0D";
 const respostas = {};
 let atual = -1;
 const tela = document.getElementById("tela");
-const tag = document.getElementById("etapaTag");
-const prog = document.getElementById("progresso");
+const barra = document.getElementById("barra");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const semTags = s => s.replace(/<[^>]+>/g, "");
 const LETRAS = "ABCDEFGH";
 const pad = n => String(n).padStart(2,"0");
 const N = ETAPAS.length;
-const SETA = '<span class="seta"></span>';
+const SETA = '<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg>';
 
 document.getElementById("rodape").textContent = `© ${new Date().getFullYear()} ${CONFIG.marca}`;
 const params = new URLSearchParams(location.search);
 respostas.origem = [params.get("utm_source"), params.get("utm_medium"), params.get("utm_content")].filter(Boolean).join(" / ") || "direto";
 
-function cabecalho(k){
-  prog.innerHTML = ETAPAS.map((_,i)=>`<i class="${k===null?"":i<k?"ok":i===k?"agora":""}"></i>`).join("");
-  prog.style.visibility = k===null ? "hidden" : "visible";
-  tag.innerHTML = k===null ? "" : `Etapa <b>${pad(k+1)}</b> / ${pad(N)}`;
-}
+function progresso(frac){ barra.style.width = (frac*100) + "%"; }
 
 function abertura(){
-  cabecalho(null);
+  progresso(0);
   tela.innerHTML = `<div class="entra hero">
-    <div class="hero-kicker">Diagnóstico gratuito</div>
-    <h1>Descubra o <span class="v">plano ideal</span> para o seu objetivo</h1>
-    <p class="sub">Responda o diagnóstico e veja na hora qual acompanhamento combina com você.</p>
-    <div class="meta"><span><b>${N}</b>etapas</span><span><b>3</b>minutos</span><span><b>100%</b>online</span></div>
+    <div class="kicker">Diagnóstico gratuito</div>
+    <h1>Descubra o acompanhamento <em>ideal</em> para o seu objetivo</h1>
+    <p class="sub">Algumas perguntas rápidas para entender o seu momento e indicar o melhor caminho para você.</p>
     <div class="pontos">
-      <div><b>01</b>Entenda o que está travando a sua evolução</div>
-      <div><b>02</b>Descubra o formato de consultoria certo para você</div>
-      <div><b>03</b>Fale direto com ${esc(CONFIG.falarCom)} no final</div>
+      <div><span>i.</span>Entenda o que está travando a sua evolução</div>
+      <div><span>ii.</span>Descubra o formato de consultoria certo para você</div>
+      <div><span>iii.</span>Fale direto com ${esc(CONFIG.falarCom)} no final</div>
     </div>
-    <div class="acoes"><button class="btn" id="comecar">Começar ${SETA}</button></div>
+    <div class="acoes"><button class="btn" id="comecar">Começar diagnóstico ${SETA}</button></div>
+    <p class="meta">${N} perguntas · cerca de 3 minutos</p>
   </div>`;
   document.getElementById("comecar").onclick = () => ir(0);
 }
@@ -269,59 +242,47 @@ function mascaraTel(v){
   return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
 }
 
-function inputHTML(c, rotulo, n){
-  const val = respostas[c.id] || "";
-  if(c.tipo === "textarea") return `<textarea data-id="${c.id}" placeholder="${esc(c.ph||"")}">${esc(val)}</textarea>`;
-  const t = c.tipo === "number" ? 'type="number" inputmode="numeric" min="10" max="99"' : c.tipo === "tel" ? 'type="tel" inputmode="tel"' : 'type="text"';
-  return `${rotulo ? `<label for="f_${c.id}"><span><span class="n">${pad(n)}</span>${esc(c.rotulo)}</span>${c.obrig?"":'<span class="opc">Opcional</span>'}</label>` : ""}
-    <input id="f_${c.id}" data-id="${c.id}" ${t} placeholder="${esc(c.ph||"")}" value="${esc(val)}" ${c.auto?`autocomplete="${c.auto}"`:""}>`;
-}
-
 function fraseObjetivo(){
-  const e = ETAPAS.find(x=>x.id==="objetivo"), k = e.opcoes.indexOf(respostas.objetivo);
+  const e = ETAPAS.find(x=>x.id==="objetivo"), k = e ? e.opcoes.indexOf(respostas.objetivo) : -1;
   return k >= 0 ? esc(e.frase[k]) : "evoluir";
 }
 
 function render(){
   const e = ETAPAS[atual];
-  cabecalho(atual);
-  let corpo = "";
-  if(e.tipo === "grupo"){
-    corpo = `<div class="bloco"><div class="campos">${e.campos.map((c,k)=>`<div class="campo">${inputHTML(c,true,k+1)}<div class="erro" data-erro="${c.id}"></div></div>`).join("")}</div></div>`;
-  } else if(e.tipo === "choice"){
-    const val = respostas[e.id] || "";
-    corpo = `<div class="opcoes">${e.opcoes.map((o,k)=>`<button type="button" class="op${val===o?" sel":""}" data-v="${esc(o)}"><span class="letra">${LETRAS[k]}</span><span class="txt">${esc(o)}</span></button>`).join("")}</div>`;
+  progresso(atual / N);
+  const val = respostas[e.id] || "";
+  let corpo;
+  if(e.tipo === "choice"){
+    corpo = `<div class="opcoes">${e.opcoes.map((o,k)=>`<button type="button" class="op${val===o?" sel":""}" data-v="${esc(o)}"><span class="letra">${LETRAS[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+  } else if(e.tipo === "textarea"){
+    corpo = `<div class="campo"><textarea id="in" placeholder="${esc(e.ph||"")}">${esc(val)}</textarea></div>`;
   } else {
-    corpo = `<div class="campos"><div class="campo">${inputHTML(e,false)}</div></div>`;
+    const t = e.tipo === "number" ? 'type="number" inputmode="numeric" min="10" max="99"' : e.tipo === "tel" ? 'type="tel" inputmode="tel"' : 'type="text"';
+    corpo = `<div class="campo"><input id="in" ${t} placeholder="${esc(e.ph||"")}" value="${esc(val)}" ${e.auto?`autocomplete="${e.auto}"`:""}></div>`;
   }
   const ultima = atual === N-1;
-  const dica = e.tipo === "choice" ? `Teclas <b>A-${LETRAS[e.opcoes.length-1]}</b>` : e.tipo === "textarea" ? "" : "Pressione <b>Enter</b>";
+  const dica = e.tipo === "choice" ? `Teclas A–${LETRAS[e.opcoes.length-1]}` : e.tipo === "textarea" ? "" : "Enter para continuar";
   tela.innerHTML = `<div class="entra">
-    <div class="numero-fundo">${pad(atual+1)}</div>
-    <div class="secao">${esc(e.secao)}</div>
+    <div class="topo"><span><span class="n">${pad(atual+1)}</span> / ${pad(N)}</span><span class="traco"></span><span>${esc(e.secao)}</span></div>
     <h1>${e.titulo.replace("{objetivo}", fraseObjetivo())}</h1>
     ${e.sub ? `<p class="sub">${e.sub}</p>` : ""}
     ${corpo}
     ${e.nota ? `<div class="nota">${e.nota}</div>` : ""}
-    <div class="erro erro-geral" id="erro"></div>
+    <div class="erro" id="erro"></div>
     <div class="acoes">
-      <button class="btn" id="seguir">${ultima ? "Ver resultado" : "Avançar"} ${SETA}</button>
+      <button class="btn" id="seguir">${ultima ? "Ver meu resultado" : "Continuar"} ${SETA}</button>
       <button class="voltar" id="voltar">Voltar</button>
       ${dica ? `<span class="dica">${dica}</span>` : ""}
     </div>
   </div>`;
 
-  const inputs = [...tela.querySelectorAll("input,textarea")];
-  inputs.forEach((inp,k) => {
-    if(inp.type === "tel") inp.addEventListener("input", () => inp.value = mascaraTel(inp.value));
-    inp.addEventListener("input", () => { const er = tela.querySelector(`[data-erro="${inp.dataset.id}"]`); if(er) er.textContent = ""; });
-    if(inp.tagName === "INPUT") inp.addEventListener("keydown", ev => {
-      if(ev.key !== "Enter") return;
-      ev.preventDefault();
-      inputs[k+1] ? inputs[k+1].focus() : avancar();
-    });
-  });
-  if(inputs[0] && matchMedia("(hover:hover)").matches) inputs[0].focus();
+  const inp = document.getElementById("in");
+  if(inp){
+    if(e.tipo === "tel") inp.addEventListener("input", () => inp.value = mascaraTel(inp.value));
+    inp.addEventListener("input", () => document.getElementById("erro").textContent = "");
+    if(inp.tagName === "INPUT") inp.addEventListener("keydown", ev => { if(ev.key === "Enter"){ ev.preventDefault(); avancar(); } });
+    if(matchMedia("(hover:hover)").matches) inp.focus();
+  }
   tela.querySelectorAll(".op").forEach(b => b.onclick = () => escolher(b));
   document.getElementById("seguir").onclick = avancar;
   document.getElementById("voltar").onclick = () => ir(atual - 1);
@@ -333,7 +294,7 @@ function escolher(b){
   b.classList.add("sel");
   respostas[e.id] = b.dataset.v;
   document.getElementById("erro").textContent = "";
-  if(!e.nota) setTimeout(avancar, 300);
+  if(!e.nota) setTimeout(avancar, 320);
 }
 
 document.addEventListener("keydown", ev => {
@@ -345,35 +306,23 @@ document.addEventListener("keydown", ev => {
   else if(ev.key === "Enter"){ ev.preventDefault(); avancar(); }
 });
 
-function checar(c, v){
-  if(c.obrig && !v) return "Preencha este campo.";
-  if(c.tipo === "tel" && v && v.replace(/\D/g,"").length < 10) return "Digite um WhatsApp válido com DDD.";
-  if(c.tipo === "number" && v && (+v < 10 || +v > 99)) return "Digite uma idade válida.";
-  return "";
-}
-
 function validar(e){
-  tela.querySelectorAll("[data-id]").forEach(inp => respostas[inp.dataset.id] = inp.value.trim());
-  if(respostas.instagram && !respostas.instagram.startsWith("@")) respostas.instagram = "@" + respostas.instagram;
-  if(e.tipo === "grupo"){
-    let ok = true;
-    e.campos.forEach(c => {
-      const m = checar(c, respostas[c.id] || "");
-      tela.querySelector(`[data-erro="${c.id}"]`).textContent = m;
-      if(m) ok = false;
-    });
-    return ok ? "" : " ";
-  }
-  if(e.tipo === "choice") return respostas[e.id] ? "" : "Escolha uma opção para continuar.";
-  return checar(e, respostas[e.id] || "");
+  const inp = document.getElementById("in");
+  if(inp) respostas[e.id] = inp.value.trim();
+  if(e.id === "instagram" && respostas.instagram && !respostas.instagram.startsWith("@")) respostas.instagram = "@" + respostas.instagram;
+  const v = respostas[e.id] || "";
+  if(e.obrig && !v) return e.tipo === "choice" ? "Escolha uma opção para continuar." : "Preencha este campo para continuar.";
+  if(e.tipo === "tel" && v.replace(/\D/g,"").length < 10) return "Digite um WhatsApp válido com DDD.";
+  if(e.tipo === "number" && v && (+v < 10 || +v > 99)) return "Digite uma idade válida.";
+  return "";
 }
 
 let ocupado = false;
 function avancar(){
   if(ocupado || !ETAPAS[atual]) return;
   const erro = validar(ETAPAS[atual]);
-  if(erro){ document.getElementById("erro").textContent = erro.trim(); return; }
-  ocupado = true; setTimeout(()=>ocupado=false, 350);
+  if(erro){ document.getElementById("erro").textContent = erro; return; }
+  ocupado = true; setTimeout(()=>ocupado=false, 380);
   atual + 1 < N ? ir(atual + 1) : resultado();
 }
 
@@ -390,21 +339,12 @@ function calcularPerfil(){
   return { perfil: comp100 && pts >= NOTA_PREMIUM ? "premium" : pts >= NOTA_QUALIFICADO ? "essencial" : "recebido", pts };
 }
 
-function rotuloDe(id){
-  for(const e of ETAPAS){
-    if(e.id === id) return e.id === "nome" ? "Nome" : semTags(e.titulo);
-    if(e.campos){ const c = e.campos.find(c=>c.id===id); if(c) return c.rotulo; }
-  }
-  return id;
-}
-
 function resultado(){
   atual = N;
-  cabecalho(N);
-  tag.innerHTML = "Resultado";
+  progresso(1);
   const { perfil, pts } = calcularPerfil();
   const p = CONFIG.planos[perfil];
-  respostas.perfil = p ? p.nome : "Avaliar (baixa qualificação)";
+  respostas.perfil = p ? semTags(p.nome) : "Avaliar (baixa qualificação)";
   respostas.pontuacao = String(pts);
 
   const dados = new URLSearchParams({ "form-name":"diagnostico", ...respostas });
@@ -412,30 +352,33 @@ function resultado(){
 
   if(!p){
     tela.innerHTML = `<div class="entra">
-      <div class="ok-icone"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <div class="secao">${esc(CONFIG.marca)}</div>
-      <h1>${esc(CONFIG.recebido.titulo)}</h1>
-      <p class="res-texto">${esc(CONFIG.recebido.texto)}</p>
+      <div class="selo-ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="kicker">${esc(CONFIG.marca)}</div>
+      <h1>${CONFIG.recebido.titulo}</h1>
+      <p class="sub">${esc(CONFIG.recebido.texto)}</p>
     </div>`;
     window.scrollTo({top:0, behavior:"smooth"});
     return;
   }
 
-  const ids = ETAPAS.filter(e=>e.tipo!=="grupo").map(e=>e.id);
-  let msg = `Olá! Acabei de fazer o diagnóstico da ${CONFIG.marca}. Meu perfil indicou: *${p.nome}*.\n\n`;
-  ids.forEach(id => { if(respostas[id]) msg += `*${rotuloDe(id)}*\n${respostas[id]}\n\n`; });
+  let msg = `Olá! Acabei de fazer o diagnóstico da ${CONFIG.marca}. Meu perfil indicou: *${semTags(p.nome)}*.\n\n`;
+  ETAPAS.forEach(e => {
+    if(!respostas[e.id]) return;
+    const rotulo = e.id === "nome" ? "Nome" : semTags(e.titulo);
+    msg += `*${rotulo}*\n${respostas[e.id]}\n\n`;
+  });
   const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.trim())}`;
   const primeiro = (respostas.nome || "").split(" ")[0];
 
   tela.innerHTML = `<div class="entra">
-    <div class="secao">Seu resultado</div>
-    <div class="res-pre">${esc(primeiro)}, o seu perfil indica</div>
-    <div class="res-plano">${esc(p.nome)}</div>
+    <div class="kicker">Seu resultado</div>
+    <p class="res-pre">${esc(primeiro)}, o seu perfil indica</p>
+    <div class="res-plano">${p.nome}</div>
     <p class="res-texto">${esc(p.texto)}</p>
     <ul class="lista">${p.itens.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <div class="acoes"><a class="btn whats cheio" href="${link}" target="_blank" rel="noopener">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-      Quero saber mais
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      Quero saber mais sobre o meu plano
     </a></div>
     <p class="pe">Toque no botão para enviar o seu resultado e falar com ${esc(CONFIG.falarCom)}.</p>
   </div>`;
