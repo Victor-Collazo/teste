@@ -334,6 +334,42 @@ function calcularPerfil(){
   return { perfil: temNutri ? "individual" : "premium", pts };
 }
 
+/* Mensagem do WhatsApp: resumo curto (as respostas completas ficam na planilha).
+   Para mudar o que aparece, edite a lista RESUMO_WHATS: [rótulo, código da pergunta] */
+const RESUMO_WHATS = [
+  ["Idade", "idade"],
+  ["Instagram", "instagram"],
+  ["Profissão", "profissao"],
+  ["Objetivo", "objetivo"],
+  ["Tempo de treino", "experiencia"],
+  ["Onde treina", "academia"],
+  ["Nutrição", "nutricao"],
+  ["Situação atual", "situacao"],
+  ["Compromisso", "comprometimento"],
+  ["Investiria", "investimento"]
+];
+const CURTO = {
+  comprometimento: { "Estou disposto(a) a me comprometer 100% e mudar de vida":"100% comprometido(a)",
+                     "Quero melhorar, mas sem mudar demais meus hábitos":"Moderado",
+                     "Não quero abrir mão de nada do que faço hoje":"Baixo" },
+  nutricao: { "Sim, faço acompanhamento com nutricionista":"Já tem nutricionista",
+              "Nunca fiz acompanhamento nutricional":"Nunca fez" }
+};
+function mensagemWhats(p){
+  const linhas = [
+    `Olá! Sou ${respostas.nome} e acabei de fazer o diagnóstico do ${CONFIG.marca}.`,
+    "",
+    `*Resultado:* ${p.rotulo}`,
+    ""
+  ];
+  RESUMO_WHATS.forEach(([rotulo, id]) => {
+    const v = respostas[id];
+    if(v) linhas.push(`*${rotulo}:* ${(CURTO[id] && CURTO[id][v]) || v}`);
+  });
+  linhas.push("", "Quero saber mais sobre o meu plano.");
+  return linhas.join("\n");
+}
+
 function resultado(){
   atual = N;
   estado(1, "Resultado");
@@ -359,8 +395,7 @@ function resultado(){
     return;
   }
 
-  let msg = `Olá! Acabei de fazer o diagnóstico do ${CONFIG.marca}. Meu perfil indicou: *${p.rotulo}*.\n\n`;
-  ETAPAS.forEach(e => { if(respostas[e.id]) msg += `*${e.titulo}*\n${respostas[e.id]}\n\n`; });
+  const msg = mensagemWhats(p);
   const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.trim())}`;
   const primeiro = (respostas.nome || "").split(" ")[0];
 
