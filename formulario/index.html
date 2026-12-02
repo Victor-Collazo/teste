@@ -87,6 +87,7 @@
   .res-pre{font-size:16px;color:var(--suave)}
   .res-plano{font-size:40px;font-weight:700;line-height:1.08;letter-spacing:-1px;margin:6px 0 16px}
   .res-plano span{color:var(--vermelho)}
+  .res-detalhe{display:inline-block;margin:-6px 0 18px;padding:6px 14px;border:1px solid var(--linha);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.3px}
   .res-texto{color:var(--suave);font-size:16px}
   .lista{margin:24px 0 4px;display:flex;flex-direction:column;gap:10px;list-style:none}
   .lista li{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--linha);border-radius:22px;font-size:15px;font-weight:500}
@@ -125,7 +126,7 @@
 <form name="diagnostico" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="nome"><input name="whatsapp"><input name="idade"><input name="instagram">
   <input name="profissao"><input name="experiencia"><input name="academia"><input name="nutricao"><input name="objetivo"><input name="situacao">
-  <textarea name="seis_meses"></textarea><input name="gasto_atual"><input name="comprometimento"><input name="investimento">
+  <textarea name="seis_meses"></textarea><textarea name="expectativa"></textarea><input name="comprometimento"><input name="investimento">
   <textarea name="por_que_escolheu"></textarea><input name="perfil"><input name="pontuacao"><input name="origem">
 </form>
 
@@ -139,12 +140,12 @@ const CONFIG = {
   whatsapp: "5513996378584",          // DDI + DDD + número, só dígitos
   planilha: "https://script.google.com/macros/s/AKfycbyZjgbfiSVrZhWOJ4kiiSTsHpGgARgwSS9mIvF3HLUfcKjY7jwOqdM8t4y26iQ7y1lW/exec",                       // link do App da Web do Google Apps Script (ver google-planilha.gs)
   planos: {
-    premium:   { nome: "Consultoria <span>Premium</span>",
-                 texto: "Você está pronto(a) para mudar de verdade e entende o valor de um acompanhamento sério. Seu perfil é o ideal para o acompanhamento completo, com ajustes frequentes e suporte próximo.",
-                 itens: ["Treino 100% individualizado para a sua estrutura", "Ajustes conforme a sua evolução", "Suporte direto pelo WhatsApp"] },
-    essencial: { nome: "Consultoria <span>Essencial</span>",
-                 texto: "Você quer evoluir e está disposto(a) a começar. O acompanhamento Essencial te dá a direção certa para sair do lugar com constância e pode evoluir junto com você.",
-                 itens: ["Treino montado para a sua rotina", "Direção clara do que fazer", "Acompanhamento da sua evolução"] }
+    premium:    { rotulo: "Consultoria Premium (Dieta e treino)", nome: "Consultoria <span>Premium</span>", detalhe: "Dieta e treino",
+                  texto: "Treino e alimentação caminhando juntos, montados para a sua rotina. Como você ainda não tem acompanhamento nutricional, o plano completo é o caminho mais rápido para o resultado que você quer.",
+                  itens: ["Plano alimentar alinhado ao seu treino", "Treino 100% individualizado para a sua estrutura", "Ajustes conforme a sua evolução e suporte pelo WhatsApp"] },
+    individual: { rotulo: "Consultoria Individual", nome: "Consultoria <span>Individual</span>", detalhe: "Treino",
+                  texto: "Como você já tem acompanhamento nutricional, o foco aqui é o treino: um plano individual, feito para a sua estrutura e alinhado com a estratégia da sua alimentação.",
+                  itens: ["Treino 100% individualizado para a sua estrutura", "Alinhado com o seu acompanhamento nutricional", "Ajustes conforme a sua evolução e suporte pelo WhatsApp"] }
   },
   recebido: {
     titulo: "Formulário recebido",
@@ -177,27 +178,25 @@ const ETAPAS = [
   { id:"academia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Onde você treina hoje?", sub:"Isso ajuda a entender a sua estrutura e os equipamentos disponíveis.",
     opcoes:["Academia de condomínio","Academia de bairro","Academia de rede","Academia premium","Estúdio / boutique","Treino em casa"], pts:[0,0,0,1,1,0] },
   { id:"nutricao", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Você faz acompanhamento nutricional?", sub:"Treino e alimentação andam juntos. Conte como está essa parte hoje.",
-    opcoes:["Sim, faço acompanhamento com nutricionista","Já fiz, mas parei","Sigo uma dieta por conta própria","Nunca fiz acompanhamento nutricional"], pts:[1,0,0,0] },
+    opcoes:["Sim, faço acompanhamento com nutricionista","Já fiz, mas parei","Sigo uma dieta por conta própria","Nunca fiz acompanhamento nutricional"] },
   { id:"objetivo", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"Qual é o seu objetivo principal?", sub:"Escolha o que mais pesa para você agora.",
     opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho e força"] },
   { id:"situacao", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"O que mais acontece com você hoje?", sub:"Escolha a que mais se encaixa na sua realidade.",
     opcoes:["Começo a treinar e fazer dieta, mas não consigo manter","Treino com frequência, mas não vejo evolução","Sinto que poderia estar muito melhor pelo tempo que já treino","Minha rotina me impede de ter constância","Não sei o que estou fazendo errado e quero resolver de vez"] },
   { id:"seis_meses", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Como você quer estar daqui a 6 meses?", sub:"<b>Não é só sobre o físico.</b> Como você quer que sua rotina e seus hábitos estejam?", ph:"Descreva com suas palavras" },
-  { id:"gasto_atual", secao:"Investimento", tipo:"choice", obrig:true, titulo:"Quanto você investe hoje por mês?", sub:"Somando academia, alimentação e suplementos. Uma média aproximada já ajuda.",
-    opcoes:["Menos de R$200","Entre R$200 e R$400","Entre R$400 e R$600","Entre R$600 e R$900","Mais de R$900"], pts:[0,1,1,2,2] },
+  { id:"expectativa", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"O que você espera do meu acompanhamento?", sub:"Conte o que faria esse acompanhamento valer a pena para você.", ph:"Ex: alguém que me oriente de perto e me ajude a ter constância" },
   { id:"comprometimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Qual será o seu nível de compromisso?", sub:"Esta resposta <b>não define</b> se você será aceito(a) ou não.",
-    opcoes:["Quero melhorar, mas sem mudar demais meus hábitos","Estou disposto(a) a me comprometer 100% e mudar de vida","Não quero abrir mão de nada do que faço hoje"], pts:[1,3,-10],
-    nota:"<b>Importante:</b> muita gente subestima essa resposta por insegurança e acaba entrando em formatos que não entregam o que realmente precisa. Seja honesto(a) com você." },
+    opcoes:["Quero melhorar, mas sem mudar demais meus hábitos","Estou disposto(a) a me comprometer 100% e mudar de vida","Não quero abrir mão de nada do que faço hoje"], pts:[1,3,-10] },
   { id:"investimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Quanto você investiria na consultoria?", sub:"Faixa mensal para um acompanhamento sério e contínuo.",
     opcoes:["Até R$150 por mês","Entre R$150 e R$250 por mês","Entre R$250 e R$400 por mês","Acima de R$400 por mês"], pts:[0,1,2,3] },
   { id:"por_que_escolheu", secao:"Última pergunta", tipo:"textarea", obrig:true, titulo:"Por que o TEAM COLLAZO?", sub:"O que te fez escolher a gente para esse momento? Se veio por indicação, conte quem indicou.", ph:"Conte com suas palavras" }
 ];
 
-/* Regras do perfil final (pontuação = soma dos "pts")
-   Premium:   compromisso 100% e pontuação >= 6  -> resultado + WhatsApp
-   Essencial: pontuação >= 3                      -> resultado + WhatsApp
-   Abaixo disso                                   -> tela "Formulário recebido" */
-const NOTA_PREMIUM = 6, NOTA_QUALIFICADO = 3;
+/* Regras do resultado final
+   1) Qualificação (pontuação = soma dos "pts"): abaixo de NOTA_QUALIFICADO -> tela "Formulário recebido"
+   2) Plano: quem já faz acompanhamento com nutricionista -> Consultoria Individual
+             quem não faz                                   -> Consultoria Premium (Dieta e treino) */
+const NOTA_QUALIFICADO = 3;
 
 /* ===================================================================== */
 const respostas = {};
@@ -330,8 +329,9 @@ function ir(k){
 function calcularPerfil(){
   let pts = 0;
   ETAPAS.forEach(e => { if(e.pts){ const k = e.opcoes.indexOf(respostas[e.id]); if(k >= 0) pts += e.pts[k]; } });
-  const comp100 = (respostas.comprometimento || "").includes("100%");
-  return { perfil: comp100 && pts >= NOTA_PREMIUM ? "premium" : pts >= NOTA_QUALIFICADO ? "essencial" : "recebido", pts };
+  if(pts < NOTA_QUALIFICADO) return { perfil:"recebido", pts };
+  const temNutri = (respostas.nutricao || "").startsWith("Sim");
+  return { perfil: temNutri ? "individual" : "premium", pts };
 }
 
 function resultado(){
@@ -339,7 +339,7 @@ function resultado(){
   estado(1, "Resultado");
   const { perfil, pts } = calcularPerfil();
   const p = CONFIG.planos[perfil];
-  respostas.perfil = p ? semTags(p.nome) : "Avaliar (baixa qualificação)";
+  respostas.perfil = p ? p.rotulo : "Avaliar (baixa qualificação)";
   respostas.pontuacao = String(pts);
 
   const dados = new URLSearchParams({ "form-name":"diagnostico", ...respostas });
@@ -359,7 +359,7 @@ function resultado(){
     return;
   }
 
-  let msg = `Olá! Acabei de fazer o diagnóstico do ${CONFIG.marca}. Meu perfil indicou: *${semTags(p.nome)}*.\n\n`;
+  let msg = `Olá! Acabei de fazer o diagnóstico do ${CONFIG.marca}. Meu perfil indicou: *${p.rotulo}*.\n\n`;
   ETAPAS.forEach(e => { if(respostas[e.id]) msg += `*${e.titulo}*\n${respostas[e.id]}\n\n`; });
   const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg.trim())}`;
   const primeiro = (respostas.nome || "").split(" ")[0];
@@ -367,6 +367,7 @@ function resultado(){
   tela.innerHTML = `<div class="entra">
     <p class="res-pre">${esc(primeiro)}, o seu perfil indica</p>
     <h1 class="res-plano">${p.nome}</h1>
+    <div class="res-detalhe">${esc(p.detalhe)}</div>
     <p class="res-texto">${esc(p.texto)}</p>
     <ul class="lista">${p.itens.map(x=>`<li>${I.check}${esc(x)}</li>`).join("")}</ul>
     <div class="acoes"><a class="btn whats cheio" href="${link}" target="_blank" rel="noopener">
