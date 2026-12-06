@@ -20,7 +20,7 @@ const TITULOS = {
   academia: "Onde treina", nutricao: "Nutrição", objetivo: "Objetivo", situacao: "Situação atual",
   seis_meses: "Daqui a 6 meses", expectativa: "O que espera do acompanhamento",
   gasto_atual: "Gasto atual", comprometimento: "Compromisso", investimento: "Investiria",
-  por_que_escolheu: "Por que o TEAM COLLAZO", origem: "Origem"
+  por_que_escolheu: "Por que o TEAM COLLAZO", como_conheceu: "Como conheceu", origem: "Origem"
 };
 
 function doPost(e) {

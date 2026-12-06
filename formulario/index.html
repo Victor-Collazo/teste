@@ -78,9 +78,12 @@
   .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--vermelho)}
   .titulo{font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-1px}
   .titulo span{color:var(--vermelho)}
-  .passos{margin-top:30px;display:flex;flex-direction:column;gap:14px}
-  .passos div{display:flex;gap:12px;font-size:16px}
-  .passos b{color:var(--vermelho);font-weight:600}
+  .numeros{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .numeros div{padding:18px 0 16px;display:flex;flex-direction:column;gap:4px}
+  .numeros div+div{padding-left:18px;border-left:1px solid var(--linha)}
+  .numeros b{font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1.1}
+  .numeros div:first-child b{color:var(--vermelho)}
+  .numeros span{font-size:13px;color:var(--suave)}
   .meta{margin-top:16px;font-size:13.5px;color:var(--suave)}
 
   /* resultado */
@@ -126,8 +129,8 @@
 <form name="diagnostico" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="nome"><input name="whatsapp"><input name="idade"><input name="instagram">
   <input name="profissao"><input name="experiencia"><input name="academia"><input name="nutricao"><input name="objetivo"><input name="situacao">
-  <textarea name="seis_meses"></textarea><textarea name="expectativa"></textarea><input name="comprometimento"><input name="investimento">
-  <textarea name="por_que_escolheu"></textarea><input name="perfil"><input name="pontuacao"><input name="origem">
+  <textarea name="seis_meses"></textarea><input name="comprometimento"><input name="investimento">
+  <input name="como_conheceu"><input name="perfil"><input name="pontuacao"><input name="origem">
 </form>
 
 <script>
@@ -176,20 +179,20 @@ const ETAPAS = [
   { id:"experiencia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Há quanto tempo você treina musculação?", sub:"É só para entender o seu ponto de partida.",
     opcoes:["Não treino ainda","Treino há menos de 6 meses","Treino entre 6 meses e 1 ano","Treino há mais de 1 ano","Já treinei, mas estou parado(a)"] },
   { id:"academia", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Onde você treina hoje?", sub:"Isso ajuda a entender a sua estrutura e os equipamentos disponíveis.",
-    opcoes:["Academia de condomínio","Academia de bairro","Academia de rede","Academia premium","Estúdio / boutique","Treino em casa"], pts:[0,0,0,1,1,0] },
+    opcoes:["Academia de condomínio","Academia de bairro","Academia de rede","Academia premium","Estúdio / boutique","Box de CrossFit ou HYROX"], pts:[0,0,0,1,1,1] },
   { id:"nutricao", secao:"Sua rotina", tipo:"choice", obrig:true, titulo:"Você faz acompanhamento nutricional?", sub:"Treino e alimentação andam juntos. Conte como está essa parte hoje.",
     opcoes:["Sim, faço acompanhamento com nutricionista","Já fiz, mas parei","Sigo uma dieta por conta própria","Nunca fiz acompanhamento nutricional"] },
   { id:"objetivo", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"Qual é o seu objetivo principal?", sub:"Escolha o que mais pesa para você agora.",
     opcoes:["Emagrecer","Ganhar massa muscular","Definir o corpo","Mais saúde e disposição","Melhorar desempenho e força"] },
   { id:"situacao", secao:"Seus objetivos", tipo:"choice", obrig:true, titulo:"O que mais acontece com você hoje?", sub:"Escolha a que mais se encaixa na sua realidade.",
     opcoes:["Começo a treinar e fazer dieta, mas não consigo manter","Treino com frequência, mas não vejo evolução","Sinto que poderia estar muito melhor pelo tempo que já treino","Minha rotina me impede de ter constância","Não sei o que estou fazendo errado e quero resolver de vez"] },
-  { id:"seis_meses", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Como você quer estar daqui a 6 meses?", sub:"<b>Não é só sobre o físico.</b> Como você quer que sua rotina e seus hábitos estejam?", ph:"Descreva com suas palavras" },
-  { id:"expectativa", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"O que você espera do meu acompanhamento?", sub:"Conte o que faria esse acompanhamento valer a pena para você.", ph:"Ex: alguém que me oriente de perto e me ajude a ter constância" },
+  { id:"seis_meses", secao:"Seus objetivos", tipo:"textarea", obrig:true, titulo:"Como você quer estar daqui a 6 meses?", sub:"<b>Não é só sobre o físico.</b> Conte como quer que a sua rotina esteja e o que espera do meu acompanhamento para chegar lá.", ph:"Descreva com suas palavras" },
   { id:"comprometimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Qual será o seu nível de compromisso?", sub:"Esta resposta <b>não define</b> se você será aceito(a) ou não.",
     opcoes:["Quero melhorar, mas sem mudar demais meus hábitos","Estou disposto(a) a me comprometer 100% e mudar de vida","Não quero abrir mão de nada do que faço hoje"], pts:[1,3,-10] },
   { id:"investimento", secao:"Compromisso", tipo:"choice", obrig:true, titulo:"Quanto você investiria na consultoria?", sub:"Faixa mensal para um acompanhamento sério e contínuo.",
     opcoes:["Até R$150 por mês","Entre R$150 e R$250 por mês","Entre R$250 e R$400 por mês","Acima de R$400 por mês"], pts:[0,1,2,3] },
-  { id:"por_que_escolheu", secao:"Última pergunta", tipo:"textarea", obrig:true, titulo:"Por que o TEAM COLLAZO?", sub:"O que te fez escolher a gente para esse momento? Se veio por indicação, conte quem indicou.", ph:"Conte com suas palavras" }
+  { id:"como_conheceu", secao:"Última pergunta", tipo:"choice", obrig:true, titulo:"Como você conheceu o TEAM COLLAZO?", sub:"Só para sabermos como você chegou até aqui.",
+    opcoes:["Pelo Instagram","Por indicação de alguém","Por um anúncio","Outro"] }
 ];
 
 /* Regras do resultado final
@@ -220,15 +223,15 @@ function abertura(){
   estado(0, "");
   tela.innerHTML = `<div class="entra">
     <div class="tag">Diagnóstico gratuito</div>
-    <h1 class="titulo">Descubra o acompanhamento <span>ideal</span> para o seu objetivo.</h1>
-    <p class="sub">Responda algumas perguntas rápidas e veja na hora qual formato combina com você.</p>
-    <div class="passos">
-      <div><b>1.</b>Entenda o que está travando a sua evolução</div>
-      <div><b>2.</b>Descubra o formato de consultoria certo para você</div>
-      <div><b>3.</b>Fale direto com ${esc(CONFIG.falarCom)} no final</div>
+    <h1 class="titulo">Seu esforço merece <span>direção</span>.</h1>
+    <p class="sub">Entenda o que está segurando o seu resultado e qual acompanhamento faz sentido para você.</p>
+    <div class="numeros">
+      <div><b>${N}</b><span>perguntas</span></div>
+      <div><b>2 min</b><span>para responder</span></div>
+      <div><b>Na hora</b><span>seu resultado</span></div>
     </div>
-    <div class="acoes"><button class="btn" id="comecar">Começar ${SETA}</button></div>
-    <p class="meta">${N} perguntas · cerca de 3 minutos</p>
+    <div class="acoes"><button class="btn" id="comecar">Começar diagnóstico ${SETA}</button></div>
+    <p class="meta">Cada resposta é avaliada pessoalmente.</p>
   </div>`;
   document.getElementById("comecar").onclick = () => ir(0);
 }
@@ -346,7 +349,8 @@ const RESUMO_WHATS = [
   ["Nutrição", "nutricao"],
   ["Situação atual", "situacao"],
   ["Compromisso", "comprometimento"],
-  ["Investiria", "investimento"]
+  ["Investiria", "investimento"],
+  ["Conheceu por", "como_conheceu"]
 ];
 const CURTO = {
   comprometimento: { "Estou disposto(a) a me comprometer 100% e mudar de vida":"100% comprometido(a)",
